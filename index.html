@@ -6,7 +6,7 @@
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black">
 <meta name="apple-mobile-web-app-title" content="SMART CAR">
-<title>SMART CAR 1.5</title>
+<title>SMART CAR 1.5.1</title>
 <style>/* required styles */
 
 .leaflet-pane,
@@ -744,7 +744,7 @@ body.dia input{border:2px solid #94a3b8}
     <button type="button" id="b-dia">Alternar modo dia / noite</button>
     <button type="button" id="b-diag">Testar serviços de mapa</button>
     <p id="diag"></p>
-    <p>Versão 1.5 · Mapas © colaboradores do OpenStreetMap · Rotas OSRM</p>
+    <p>Versão 1.5.1 · Mapas © colaboradores do OpenStreetMap · Rotas OSRM</p>
   </div>
 </div>
 
@@ -929,6 +929,32 @@ body.dia input{border:2px solid #94a3b8}
     return m < 60 ? m + " min" : Math.floor(m / 60) + "h" + dois(m % 60);
   }
   function lerOSRM(j) { return j.code === "Ok" && j.routes[0]; }
+  /* formato da linha do Valhalla: polyline com 6 casas */
+  function decodificar(t) {
+    var i = 0, lat = 0, lon = 0, pts = [];
+    function valor() {
+      var b, desl = 0, r = 0;
+      do { b = t.charCodeAt(i++) - 63; r |= (b & 31) << desl; desl += 5; } while (b >= 32);
+      return (r & 1) ? ~(r >> 1) : (r >> 1);
+    }
+    while (i < t.length) { lat += valor(); lon += valor(); pts.push([lon / 1e6, lat / 1e6]); }
+    return pts;
+  }
+  function lerValhalla(j) {
+    var c = [];
+    j.trip.legs.forEach(function (l) { c = c.concat(decodificar(l.shape)); });
+    return { distance: j.trip.summary.length * 1000, duration: j.trip.summary.time, geometry: { coordinates: c } };
+  }
+  function lerBRouter(j) {
+    var f = j.features[0];
+    return { distance: +f.properties["track-length"], duration: +f.properties["total-time"], geometry: f.geometry };
+  }
+  function urlValhalla(a, b) {
+    return "https://valhalla1.openstreetmap.de/route?json=" + encodeURIComponent(JSON.stringify({ locations: [a, b], costing: "auto", units: "kilometers" }));
+  }
+  function urlBRouter(a, b) {
+    return "https://brouter.de/brouter?lonlats=" + a.lon + "," + a.lat + "%7C" + b.lon + "," + b.lat + "&profile=car-fast&alternativeidx=0&format=geojson";
+  }
   function calcular() {
     iniciarMapa();
     var origem = pos, semGPS = false;
@@ -938,7 +964,9 @@ body.dia input{border:2px solid #94a3b8}
     status("Calculando rota...");
     tentar([
       { url: "https://router.project-osrm.org/route/v1/driving/" + par, ler: lerOSRM },
-      { url: "https://routing.openstreetmap.de/routed-car/route/v1/driving/" + par, ler: lerOSRM }
+      { url: "https://routing.openstreetmap.de/routed-car/route/v1/driving/" + par, ler: lerOSRM },
+      { url: urlValhalla({ lat: origem.lat, lon: origem.lon }, { lat: destino.lat, lon: destino.lon }), ler: lerValhalla },
+      { url: urlBRouter(origem, destino), ler: lerBRouter }
     ], function (rota) {
       if (meu !== pedido) return;
       /* reduz pontos para nao pesar no iPad 2 */
@@ -994,7 +1022,12 @@ body.dia input{border:2px solid #94a3b8}
       ["Busca 1 (Nominatim)", "https://nominatim.openstreetmap.org/search?format=json&limit=1&q=Erechim"],
       ["Busca 2 (Photon)", "https://photon.komoot.io/api/?limit=1&q=Erechim"],
       ["Rota 1 (OSRM)", "https://router.project-osrm.org/route/v1/driving/-52.27,-27.63;-52.40,-28.26?overview=false"],
-      ["Rota 2 (FOSSGIS)", "https://routing.openstreetmap.de/routed-car/route/v1/driving/-52.27,-27.63;-52.40,-28.26?overview=false"]
+      ["Rota 2 (FOSSGIS)", "https://routing.openstreetmap.de/routed-car/route/v1/driving/-52.27,-27.63;-52.40,-28.26?overview=false"],
+      ["Rota 3 (Valhalla)", urlValhalla({ lat: -27.63, lon: -52.27 }, { lat: -28.26, lon: -52.4 })],
+      ["Rota 4 (BRouter)", urlBRouter({ lat: -27.63, lon: -52.27 }, { lat: -28.26, lon: -52.4 })],
+      /* sem chave: "HTTP 401" ja prova que o iPad aceita a conexao */
+      ["Reserva TomTom", "https://api.tomtom.com/routing/1/calculateRoute/-27.63,-52.27:-28.26,-52.40/json"],
+      ["Reserva GraphHopper", "https://graphhopper.com/api/1/route?point=-27.63,-52.27&point=-28.26,-52.40"]
     ];
     var saida = $("diag"), botao = $("b-diag");
     saida.innerHTML = ""; botao.disabled = true;
