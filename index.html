@@ -6,7 +6,7 @@
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black">
 <meta name="apple-mobile-web-app-title" content="SMART CAR">
-<title>SMART CAR 1.6</title>
+<title>SMART CAR 1.9</title>
 <style>/* required styles */
 
 .leaflet-pane,
@@ -651,110 +651,186 @@ svg.leaflet-image-layer.leaflet-interactive path {
 <style>
 *{-webkit-box-sizing:border-box;box-sizing:border-box}
 html,body{margin:0;padding:0;height:100%;overflow:hidden}
-body{font-family:-apple-system,"Helvetica Neue",Arial,sans-serif;background:#0b1220;color:#f1f5f9;font-size:18px}
-nav{position:absolute;top:0;left:0;right:0;height:64px;background:#111a2e;white-space:nowrap}
-nav a{float:left;width:25%;height:64px;line-height:64px;text-align:center;color:#f1f5f9;text-decoration:none;font-weight:bold;border-bottom:4px solid #111a2e}
-nav a:active,nav a.on{background:#1d2b4a;border-bottom-color:#22c55e}
-.sec{display:none;position:absolute;top:64px;left:0;right:0;bottom:0;overflow:auto;-webkit-overflow-scrolling:touch;padding:14px}
-.sec:target{display:block}
-#inicio{display:block;padding:0;overflow:hidden}
-.sec:target ~ #inicio{display:none}
-#topo{position:absolute;top:0;left:0;right:0;height:56px;line-height:56px;padding:0 14px;white-space:nowrap}
-#lado{position:absolute;top:56px;bottom:0;left:0;width:310px;padding:0 10px 10px;overflow:auto;-webkit-overflow-scrolling:touch}
-#map{position:absolute;top:56px;bottom:0;left:310px;right:0;background:#ddd}
-.meio{float:left;width:48%;font-size:16px}
-.meio.dir{float:right}
-#aviso{display:none;background:#b91c1c;color:#fff;border-radius:8px;padding:8px;margin-bottom:8px;font-weight:bold}
-input{width:100%;height:52px;font-size:20px;padding:0 12px;border:0;border-radius:8px;-webkit-appearance:none}
-button,.btn{display:inline-block;width:100%;min-height:52px;margin-top:8px;padding:8px;border:0;border-radius:8px;background:#334155;color:#fff;font-size:19px;font-weight:bold;text-align:center;text-decoration:none;-webkit-appearance:none}
-.btn{line-height:36px}
-button.ok{background:#16a34a}
-button.on{background:#2563eb}
-button:disabled{opacity:.45}
-.item{display:block;width:100%;text-align:left;font-weight:normal;font-size:16px}
-#status{margin:8px 0;color:#fbbf24;font-size:16px;min-height:20px}
-#resumo{display:none;margin-bottom:8px}
-#resumo div{float:left;width:33.33%;text-align:center;font-size:13px;color:#94a3b8}
-#resumo b{display:block;font-size:24px;color:#fff}
-.clear:after{content:"";display:block;clear:both}
-#hora{font-size:36px;font-weight:bold}
-#data{font-size:18px;color:#94a3b8;margin-left:14px}
-.vel{float:right;font-size:36px;font-weight:bold}
-.vel small{font-size:16px;color:#94a3b8}
-.caixa{max-width:560px;margin:0 auto}
+body{font-family:-apple-system,"Helvetica Neue",Arial,sans-serif;background:#f6f7f9;color:#0f172a;font-size:18px}
+#painel svg,#fabs svg,.faixa svg{width:26px;height:26px;vertical-align:middle}
+h2{margin:0 0 14px}
 p{line-height:1.45}
-body.dia{background:#f1f5f9;color:#0f172a}
-body.dia nav,body.dia nav a{background:#fff;color:#0f172a;border-bottom-color:#fff}
-body.dia nav a.on{background:#dbeafe;border-bottom-color:#16a34a}
-body.dia #resumo b{color:#0f172a}
-body.dia #status{color:#92400e}
-body.dia input{border:2px solid #94a3b8}
+#painel{position:absolute;top:0;bottom:0;left:0;width:360px;background:#f6f7f9}
+#cab{position:absolute;top:0;left:0;right:0;height:62px;padding:0 16px 0 24px;line-height:62px}
+#hora{float:left;font-size:26px;font-weight:bold}
+#data{float:left;margin-left:12px;font-size:15px;color:#7b8494}
+#b-tema{float:right;margin-top:9px;width:44px;height:44px;border-radius:22px}
+.i-lua{display:inline-block}.i-sol{display:none}
+body.escuro .i-lua{display:none}body.escuro .i-sol{display:inline-block}
+#corpo{position:absolute;top:62px;bottom:72px;left:0;right:0;overflow:auto;-webkit-overflow-scrolling:touch;padding:0 24px}
+#vel{display:block;text-align:center;font-family:"HelveticaNeue-UltraLight","Helvetica Neue",-apple-system,sans-serif;font-weight:200;font-size:132px;line-height:136px;letter-spacing:-4px}
+.kmh{text-align:center;font-size:13px;letter-spacing:4px;color:#7b8494;margin-bottom:12px}
+.cartao{background:#fff;border-radius:20px;box-shadow:0 4px 16px rgba(15,23,42,.08);padding:12px 16px;margin-bottom:10px}
+#manobra{display:none;height:98px}
+#m-seta{float:left;width:66px;font-size:52px;line-height:72px;color:#2f6bff}
+#m-dist{display:block;font-size:34px;font-weight:bold;line-height:42px}
+#m-texto{display:block;font-size:16px;color:#667085;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#aviso{display:none;background:#b91c1c;color:#fff;font-weight:bold}
+#resumo{display:none;margin-bottom:10px}
+#resumo div{float:left;width:33.33%;text-align:center;font-size:13px;color:#7b8494}
+#resumo b{display:block;font-size:23px;color:#0f172a}
+.clear:after{content:"";display:block;clear:both}
+button,.btn{font-family:inherit;border:0;background:#eef0f5;color:#0f172a;font-size:18px;font-weight:bold;-webkit-appearance:none;cursor:pointer;padding:0}
+.largo{display:block;width:100%;min-height:52px;margin-top:10px;border-radius:14px}
+button.ok{background:#2f6bff;color:#fff}
+button:disabled{opacity:.45}
+button.sel{background:#2f6bff;color:#fff}
+input{width:100%;height:56px;font-size:20px;padding:0 16px;border:0;border-radius:16px;-webkit-appearance:none;background:#fff;color:#0f172a;font-family:inherit}
+.capa{background:#c7cede;background-size:cover;background-position:center;border-radius:12px}
+.linha-mus{height:52px;margin-bottom:6px}
+.linha-mus .capa{float:left;width:52px;height:52px;margin-right:12px}
+.t-musica{font-weight:bold;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.t-artista{color:#7b8494;font-size:15px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.ctl{text-align:center;white-space:nowrap}
+.rd{display:inline-block;vertical-align:middle;width:52px;height:52px;border-radius:26px;margin:0 7px}
+.rd.grande{width:62px;height:62px;border-radius:31px;background:#0f172a;color:#fff}
+.i-play{display:inline-block}.i-pause{display:none}
+body.tocando .i-play{display:none}body.tocando .i-pause{display:inline-block}
+#mini{display:none}
+#mini-off{display:block;text-align:center;text-decoration:none;color:#2f6bff;font-weight:bold;line-height:34px}
+#p-musica{display:none;text-align:center;padding-top:14px;padding-bottom:14px}
+#p-musica .capa{width:170px;height:170px;margin:0 auto 12px;border-radius:20px}
+#p-musica .t-musica{font-size:22px}
+#p-musica .ctl{margin-top:14px}
+#mus-curva{margin-top:12px;color:#2f6bff;font-weight:bold;font-size:17px}
+.t-aviso{color:#b45309;font-size:14px;margin-top:6px}
+.t-aviso:empty{display:none}
+body.t-spotify #p-inicio{display:none}
+body.t-spotify #p-musica{display:block}
+#nav{position:absolute;left:0;right:0;bottom:0;height:72px;padding:0 12px}
+#nav a{float:left;width:25%;height:66px;text-align:center;text-decoration:none;color:#9aa2b1;padding-top:12px}
+#nav a span{display:block;font-size:12px;margin-top:3px}
+#nav a.on{color:#2f6bff}
+#area{position:absolute;top:0;bottom:0;left:360px;right:0}
+#map{position:absolute;top:0;bottom:0;left:0;right:0;background:#ddd}
+#busca{position:absolute;top:14px;left:14px;width:380px;max-width:80%;z-index:1000}
+#busca input{box-shadow:0 4px 14px rgba(0,0,0,.18)}
+#b-fechar{display:none;position:absolute;top:6px;right:6px;width:44px;height:44px;border-radius:22px;font-size:22px}
+#resultados{display:none;margin-top:8px;max-height:360px;overflow:auto;-webkit-overflow-scrolling:touch}
+#busca.aberta #resultados,#busca.aberta #b-fechar{display:block}
+.item{display:block;width:100%;text-align:left;font-weight:normal;font-size:16px;background:#fff;padding:12px 16px;margin-bottom:6px;border-radius:14px;box-shadow:0 2px 8px rgba(0,0,0,.14)}
+.titulo{font-size:13px;color:#475569;background:#fff;border-radius:10px;padding:4px 12px;display:inline-block;margin:0 0 6px}
+#status{display:none;position:absolute;left:14px;bottom:24px;max-width:70%;z-index:1000;background:rgba(15,23,42,.88);color:#fff;border-radius:14px;padding:10px 16px;font-size:15px}
+#fabs{position:absolute;right:14px;bottom:30px;z-index:1000}
+.fab{display:block;width:58px;height:58px;border-radius:29px;margin-top:10px;background:#fff;box-shadow:0 4px 14px rgba(0,0,0,.22)}
+.fab:disabled{display:none}
+.fab.sel{background:#2f6bff}
+.sec{display:none;position:absolute;top:0;left:0;right:0;bottom:0;z-index:1100;background:#eceef3;overflow:auto;-webkit-overflow-scrolling:touch;padding:18px}
+.sec:target{display:block}
+.caixa{max-width:600px;margin:0 auto}
+#fmus{position:relative;padding-right:116px}
+#fmus button{position:absolute;top:0;right:0;width:106px;height:56px;border-radius:16px}
+.faixa{position:relative;display:block;width:100%;height:70px;margin-top:8px;padding:8px 60px 8px 8px;border-radius:16px;background:#fff;text-align:left;font-weight:normal}
+.faixa .capa{float:left;width:54px;height:54px;margin-right:12px}
+.faixa b{display:block;margin-top:5px;font-size:18px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.faixa span{display:block;font-size:14px;color:#7b8494;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.faixa svg{position:absolute;right:18px;top:22px;color:#2f6bff}
+.faixa.sel{background:#dbe6ff;color:#0f172a}
+body.escuro{background:#0d1017;color:#f8fafc}
+body.escuro #painel{background:#0d1017}
+body.escuro .cartao,body.escuro input,body.escuro .item,body.escuro .titulo,body.escuro .faixa,body.escuro .fab{background:#181d28;color:#f8fafc}
+body.escuro button{background:#262e3e;color:#f8fafc}
+body.escuro .faixa,body.escuro .fab,body.escuro .item{background:#181d28}
+body.escuro button.ok,body.escuro button.sel,body.escuro .fab.sel{background:#3b82f6;color:#fff}
+body.escuro .faixa.sel{background:#233a63}
+body.escuro .rd.grande{background:#f8fafc;color:#0d1017}
+body.escuro #resumo b{color:#f8fafc}
+body.escuro #aviso{background:#b91c1c}
+body.escuro .sec{background:#12161f}
+body.escuro #m-seta,body.escuro #nav a.on,body.escuro #mus-curva,body.escuro #mini-off,body.escuro .faixa svg{color:#5b9bff}
+body.escuro #m-texto{color:#aab2c5}
+body.escuro.mapa-escuro .leaflet-tile{-webkit-filter:invert(100%) hue-rotate(180deg) brightness(90%) contrast(90%);filter:invert(100%) hue-rotate(180deg) brightness(90%) contrast(90%)}
+body.escuro.mapa-escuro #map{background:#1a1f2b}
+@media (max-width:900px){#painel{width:290px}#area{left:290px}#corpo{padding:0 12px}#vel{font-size:112px}.rd{width:46px;height:46px;margin:0 3px}.rd.grande{width:56px;height:56px}#cab{padding:0 10px 0 14px}#data{display:none}}
 </style>
 </head>
 <body>
-<nav>
-<a href="#inicio" id="n-inicio">Início</a>
-<a href="#spotify" id="n-spotify">Spotify</a>
-<a href="#radio" id="n-radio">Rádio</a>
-<a href="#ajustes" id="n-ajustes">Ajustes</a>
-</nav>
-
-<div class="sec" id="spotify">
-  <div class="caixa">
-    <h2>Spotify</h2>
-    <p>O áudio toca no celular Android, ligado por Bluetooth ao som do carro. Escolha a música no celular antes de sair.</p>
-    <p>O controle pelo iPad está previsto para a versão 1.8.</p>
-    <a class="btn" href="https://open.spotify.com" target="_blank">Tentar abrir o Spotify Web</a>
-  </div>
-</div>
-
-<div class="sec" id="radio">
-  <div class="caixa">
-    <h2>Rádio online</h2>
-    <p>Groove Salad (SomaFM)</p>
-    <audio id="a-radio" controls preload="none" style="width:100%" src="https://ice1.somafm.com/groovesalad-128-mp3"></audio>
-    <h2>Player de teste</h2>
-    <audio controls preload="none" style="width:100%" src="https://www.soundhelix.com/examples/mp3/SoundHelix-Song-1.mp3"></audio>
-  </div>
-</div>
-
-<div class="sec" id="ajustes">
-  <div class="caixa">
-    <h2>Ajustes</h2>
-    <button type="button" id="b-dia">Alternar modo dia / noite</button>
-    <button type="button" id="b-diag">Testar serviços de mapa</button>
-    <p id="diag"></p>
-    <p>Versão 1.6 · Mapas © colaboradores do OpenStreetMap · Rotas BRouter, OSRM e Valhalla</p>
-  </div>
-</div>
-
-<div class="sec" id="inicio">
-  <div id="topo">
-    <span id="hora">--:--</span><span id="data"></span>
-    <span class="vel"><span id="vel">--</span> <small>km/h</small></span>
-  </div>
-  <div id="lado">
-    <div id="aviso">Você saiu da rota. <button type="button" id="b-aviso" class="ok">Recalcular</button></div>
-    <div id="resumo" class="clear">
-      <div><b id="r-dist">—</b><span id="l-dist">distância</span></div>
-      <div><b id="r-tempo">—</b><span id="l-tempo">tempo</span></div>
-      <div><b id="r-cheg">--:--</b>chegada</div>
+<div id="painel">
+  <div id="cab"><span id="hora">--:--</span><span id="data"></span><button type="button" id="b-tema" aria-label="Alternar tema claro e escuro"><svg class="i-lua" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 14.5A8.5 8.5 0 0 1 9.5 4 8.5 8.5 0 1 0 20 14.5z"/></svg><svg class="i-sol" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3M5 5l2 2M17 17l2 2M19 5l-2 2M7 17l-2 2"/></svg></button></div>
+  <div id="corpo">
+    <div id="p-inicio">
+      <span id="vel">--</span><div class="kmh">KM/H</div>
+      <div id="aviso" class="cartao">Você saiu da rota.<button type="button" id="b-aviso" class="largo">Recalcular</button></div>
+      <div id="manobra" class="cartao"><span id="m-seta"></span><span id="m-dist"></span><span id="m-texto"></span></div>
+      <div id="resumo" class="clear">
+        <div><b id="r-tempo">—</b><span id="l-tempo">tempo</span></div>
+        <div><b id="r-dist">—</b><span id="l-dist">distância</span></div>
+        <div><b id="r-cheg">--:--</b>chegada</div>
+      </div>
+      <div id="mini" class="cartao">
+        <div class="linha-mus"><div class="capa t-capa"></div><div class="t-musica">Spotify</div><div class="t-artista">no celular</div></div>
+        <div class="ctl"><button type="button" class="rd sp-ant" aria-label="Anterior"><svg class="" viewBox="0 0 24 24" fill="currentColor"><path d="M19 5v14L9 12zM5 5h3v14H5z"/></svg></button><button type="button" class="rd grande sp-play" aria-label="Tocar ou pausar"><svg class="i-pause" viewBox="0 0 24 24" fill="currentColor"><path d="M7 5h4v14H7zM14 5h4v14h-4z"/></svg><svg class="i-play" viewBox="0 0 24 24" fill="currentColor"><path d="M7 5v14l12-7z"/></svg></button><button type="button" class="rd sp-prox" aria-label="Próxima"><svg class="" viewBox="0 0 24 24" fill="currentColor"><path d="M5 5v14l10-7zM16 5h3v14h-3z"/></svg></button></div>
+        <div class="t-aviso"></div>
+      </div>
+      <a id="mini-off" class="cartao" href="#spotify">Conectar o Spotify</a>
     </div>
-    <form id="fbusca" action="#inicio">
-      <input id="destino" type="text" placeholder="Para onde?" autocorrect="off">
-      <button type="submit" class="ok">Buscar destino</button>
-    </form>
-    <div id="status">Procurando GPS...</div>
-    <div id="lista"></div>
-    <div class="clear">
-      <button type="button" id="b-gps" class="meio">Minha posição</button>
-      <button type="button" id="b-seguir" class="meio dir">Seguir: não</button>
-      <button type="button" id="b-recalc" class="meio" disabled>Recalcular</button>
-      <button type="button" id="b-limpar" class="meio dir" disabled>Limpar rota</button>
+    <div id="p-musica" class="cartao">
+      <div class="capa t-capa"></div>
+      <div class="t-musica">Spotify</div><div class="t-artista">no celular</div>
+      <div class="ctl"><button type="button" class="rd sp-ant" aria-label="Anterior"><svg class="" viewBox="0 0 24 24" fill="currentColor"><path d="M19 5v14L9 12zM5 5h3v14H5z"/></svg></button><button type="button" class="rd grande sp-play" aria-label="Tocar ou pausar"><svg class="i-pause" viewBox="0 0 24 24" fill="currentColor"><path d="M7 5h4v14H7zM14 5h4v14h-4z"/></svg><svg class="i-play" viewBox="0 0 24 24" fill="currentColor"><path d="M7 5v14l12-7z"/></svg></button><button type="button" class="rd sp-prox" aria-label="Próxima"><svg class="" viewBox="0 0 24 24" fill="currentColor"><path d="M5 5v14l10-7zM16 5h3v14h-3z"/></svg></button></div>
+      <div class="t-aviso"></div>
+      <div id="mus-curva"></div>
     </div>
-    <div id="recentes"></div>
   </div>
+  <div id="nav"><a href="#inicio" id="n-inicio" aria-label="Mapa"><svg class="" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l7 18-7-4-7 4z"/></svg><span>Mapa</span></a><a href="#spotify" id="n-spotify" aria-label="Música"><svg class="" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 18V5l11-2v13"/><circle cx="6" cy="18" r="3"/><circle cx="17" cy="16" r="3"/></svg><span>Música</span></a><a href="#radio" id="n-radio" aria-label="Rádio"><svg class="" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="9" width="18" height="11" rx="2"/><path d="M7 9l11-5"/><circle cx="8" cy="14.5" r="2"/></svg><span>Rádio</span></a><a href="#ajustes" id="n-ajustes" aria-label="Ajustes"><svg class="" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 7h16M4 17h16"/><circle cx="9" cy="7" r="2.5"/><circle cx="15" cy="17" r="2.5"/></svg><span>Ajustes</span></a></div>
+</div>
+
+<div id="area">
   <div id="map"></div>
+  <div id="busca">
+    <form id="fbusca" action="#inicio"><input id="destino" type="text" placeholder="Para onde?" autocorrect="off"></form>
+    <button type="button" id="b-fechar" aria-label="Fechar busca">&#10005;</button>
+    <div id="resultados"><div id="lista"></div><div id="recentes"></div></div>
+  </div>
+  <div id="status"></div>
+  <div id="fabs">
+    <button type="button" id="b-recalc" class="fab" aria-label="Recalcular rota" disabled><svg class="" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 11a8 8 0 1 0-2 6"/><path d="M20 5v6h-6"/></svg></button>
+    <button type="button" id="b-limpar" class="fab" aria-label="Encerrar rota" disabled><svg class="" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
+    <button type="button" id="b-voz" class="fab" aria-label="Voz"><svg class="" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 9v6h4l5 4V5L8 9z"/><path d="M17 8a6 6 0 0 1 0 8"/></svg></button>
+    <button type="button" id="b-gps" class="fab" aria-label="Minha posição"><svg class="" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="7"/><circle cx="12" cy="12" r="2"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3"/></svg></button>
+  </div>
+
+  <div class="sec" id="spotify">
+    <div class="caixa">
+      <div id="s-config">
+        <h2>Spotify</h2>
+        <p>Cole o <b>Client ID</b> do seu aplicativo Spotify. Exige conta Premium.</p>
+        <input id="s-id" type="text" placeholder="Client ID (32 caracteres)" autocorrect="off" autocapitalize="off">
+        <button type="button" id="s-entrar" class="largo ok">Entrar no Spotify</button>
+        <p>Endereço de retorno a cadastrar:<br><b id="s-retorno"></b></p>
+      </div>
+      <div id="s-busca" style="display:none">
+        <form id="fmus" action="#spotify"><input id="mus" type="text" placeholder="Música ou artista" autocorrect="off"><button type="submit" class="ok">Buscar</button></form>
+        <div id="m-lista"></div>
+        <button type="button" id="s-sair" class="largo">Desconectar Spotify</button>
+      </div>
+      <p id="s-status" class="t-aviso"></p>
+    </div>
+  </div>
+
+  <div class="sec" id="radio">
+    <div class="caixa">
+      <h2>Rádio online</h2>
+      <div class="cartao"><p><b>Groove Salad (SomaFM)</b></p><audio id="a-radio" controls preload="none" style="width:100%" src="https://ice1.somafm.com/groovesalad-128-mp3"></audio></div>
+      <div class="cartao"><p><b>Player de teste</b></p><audio controls preload="none" style="width:100%" src="https://www.soundhelix.com/examples/mp3/SoundHelix-Song-1.mp3"></audio></div>
+    </div>
+  </div>
+
+  <div class="sec" id="ajustes">
+    <div class="caixa">
+      <h2>Ajustes</h2>
+      <button type="button" id="b-auto" class="largo">Tema automático</button>
+      <button type="button" id="b-mapa" class="largo">Mapa escuro: sim</button>
+      <button type="button" id="b-diag" class="largo">Testar serviços de mapa</button>
+      <p id="diag"></p>
+      <p>Versão 1.9 · Mapas © colaboradores do OpenStreetMap · Rotas BRouter, OSRM e Valhalla</p>
+    </div>
+  </div>
 </div>
 
 <script>/* Leaflet 1.7.1, BSD-2-Clause, (c) Vladimir Agafonkin */
@@ -769,8 +845,23 @@ body.dia input{border:2px solid #94a3b8}
   function $(id) { return document.getElementById(id); }
   function guardar(k, v) { try { localStorage.setItem(k, JSON.stringify(v)); } catch (e) {} }
   function ler(k, d) { try { var v = JSON.parse(localStorage.getItem(k)); return v === null ? d : v; } catch (e) { return d; } }
-  function status(t) { $("status").textContent = t; }
+  var tempoStatus = null;
+  function status(t) {
+    $("status").textContent = t;
+    $("status").style.display = "block";
+    clearTimeout(tempoStatus);
+    tempoStatus = setTimeout(function () { $("status").style.display = "none"; }, 7000);
+  }
   function dois(n) { return (n < 10 ? "0" : "") + n; }
+
+  function classe(nome, sim) {
+    var c = (" " + document.body.className + " ").replace(" " + nome + " ", " ");
+    document.body.className = (c + (sim ? nome : "")).replace(/^\s+|\s+$/g, "");
+  }
+  function texto(cls, t) {
+    var e = document.querySelectorAll("." + cls), i;
+    for (i = 0; i < e.length; i++) e[i].textContent = t;
+  }
 
   var mapa = null, eu = null, circulo = null, linha = null, pino = null;
   var pos = null, destino = null, seguir = false, watch = null, centralizar = false;
@@ -789,11 +880,13 @@ body.dia input{border:2px solid #94a3b8}
   /* mapa: criado somente quando a aba esta visivel */
   function iniciarMapa() {
     if (mapa) { mapa.invalidateSize(); return; }
-    mapa = L.map("map", { zoomControl: true }).setView([-27.6342, -52.2739], 13);
+    mapa = L.map("map", { zoomControl: false }).setView([-27.6342, -52.2739], 13);
+    L.control.zoom({ position: "topright" }).addTo(mapa);
     L.tileLayer("https://tile.openstreetmap.org/{z}/{x}/{y}.png", {
       maxZoom: 19, attribution: "&copy; OpenStreetMap"
     }).addTo(mapa);
     mapa.on("dragstart", function () { definirSeguir(false); });
+    mapa.on("click", function () { fecharBusca(); });
   }
   function naTela() {
     var h = location.hash;
@@ -803,6 +896,7 @@ body.dia input{border:2px solid #94a3b8}
     var h = naTela() ? "inicio" : location.hash.slice(1);
     var nomes = ["inicio", "spotify", "radio", "ajustes"];
     for (var i = 0; i < nomes.length; i++) $("n-" + nomes[i]).className = nomes[i] === h ? "on" : "";
+    classe("t-spotify", h === "spotify");
     window.scrollTo(0, 0);
     if (h === "inicio") setTimeout(function () { iniciarMapa(); desenharEu(); }, 60);
   }
@@ -812,8 +906,7 @@ body.dia input{border:2px solid #94a3b8}
   /* GPS */
   function definirSeguir(v) {
     seguir = v;
-    $("b-seguir").textContent = "Seguir: " + (v ? "sim" : "não");
-    $("b-seguir").className = v ? "meio dir on" : "meio dir";
+    $("b-gps").className = v ? "fab sel" : "fab";
   }
   function desenharEu() {
     if (!mapa || !pos || !naTela()) return;
@@ -847,16 +940,72 @@ body.dia input{border:2px solid #94a3b8}
     }, { enableHighAccuracy: true, maximumAge: 2000, timeout: 60000 });
   }
 
+  /* instrucoes de curva: codigos do BRouter */
+  var MANOBRAS = {
+    2: ["\u2190", "Vire à esquerda"], 3: ["\u2196", "Curva leve à esquerda"], 4: ["\u2199", "Curva fechada à esquerda"],
+    5: ["\u2192", "Vire à direita"], 6: ["\u2197", "Curva leve à direita"], 7: ["\u2198", "Curva fechada à direita"],
+    8: ["\u2196", "Mantenha-se à esquerda"], 9: ["\u2197", "Mantenha-se à direita"],
+    10: ["\u21B6", "Faça o retorno"], 11: ["\u21B7", "Faça o retorno"], 15: ["\u21B6", "Faça o retorno"],
+    13: ["\u21BA", "Na rotatória"], 14: ["\u21BA", "Na rotatória"],
+    17: ["\u2196", "Saia à esquerda"], 18: ["\u2197", "Saia à direita"]
+  };
+  var voz = ler("sc_voz", false), falado = "";
+  function falar(t) {
+    if (!voz || !window.speechSynthesis) return;
+    var u = new SpeechSynthesisUtterance(t);
+    u.lang = "pt-BR";
+    window.speechSynthesis.cancel();
+    window.speechSynthesis.speak(u);
+  }
+  function prepararManobras(dicas, coords) {
+    if (!dicas || !dicas.length) return [];
+    var acum = [0], i, r = [], h, m;
+    for (i = 1; i < coords.length; i++) acum.push(acum[i - 1] + metros([coords[i - 1][1], coords[i - 1][0]], [coords[i][1], coords[i][0]]));
+    var total = acum[acum.length - 1];
+    for (i = 0; i < dicas.length; i++) {
+      h = dicas[i]; m = MANOBRAS[h[1]];
+      /* ignora a manobra no ponto de partida */
+      if (!m || h[0] <= 2 || h[0] >= acum.length || !total) continue;
+      var texto = m[1];
+      if ((h[1] === 13 || h[1] === 14) && h[2]) texto += ", " + Math.abs(h[2]) + "ª saída";
+      r.push({ frac: acum[h[0]] / total, seta: m[0], texto: texto });
+    }
+    return r;
+  }
+  function esconderManobra() { $("manobra").style.display = "none"; $("mus-curva").textContent = ""; }
+  function mostrarManobra(frac) {
+    var lista = trajeto.manobras, i, m = null;
+    for (i = 0; i < lista.length; i++) {
+      if ((lista[i].frac - frac) * trajeto.dist > -15) { m = lista[i]; break; }
+    }
+    if (!m) { esconderManobra(); return; }
+    var d = Math.max(0, (m.frac - frac) * trajeto.dist);
+    var longe = d < 1000 ? Math.round(d / 10) * 10 + " m" : (d / 1000).toFixed(1).replace(".", ",") + " km";
+    $("m-seta").textContent = m.seta + "\uFE0E";
+    $("m-dist").textContent = longe;
+    $("m-texto").textContent = m.texto;
+    $("manobra").style.display = "block";
+    $("mus-curva").textContent = m.seta + "\uFE0E " + longe;
+    /* fala uma vez ao se aproximar e outra em cima da manobra */
+    var etapa = d < 60 ? "agora" : (d < 400 ? "perto" : "");
+    if (etapa && falado.indexOf("|" + i + etapa) < 0) {
+      falado += "|" + i + etapa;
+      falar(etapa === "agora" ? m.texto : "Em " + Math.round(d / 50) * 50 + " metros, " + m.texto);
+    }
+  }
+
   /* acompanhamento da rota */
   var trajeto = null, fora = 0;
   function metros(a, b) {
     var k = 111320, x = (b[1] - a[1]) * k * Math.cos(a[0] * Math.PI / 180), y = (b[0] - a[0]) * k;
     return Math.sqrt(x * x + y * y);
   }
-  function prepararTrajeto(pts, dist, dur) {
+  function prepararTrajeto(pts, dist, dur, manobras) {
     var acum = [0], i;
     for (i = 1; i < pts.length; i++) acum.push(acum[i - 1] + metros(pts[i - 1], pts[i]));
-    trajeto = { pts: pts, acum: acum, total: acum[acum.length - 1], dist: dist, dur: dur };
+    trajeto = { pts: pts, acum: acum, total: acum[acum.length - 1], dist: dist, dur: dur, manobras: manobras };
+    falado = "";
+    esconderManobra();
     fora = 0;
     $("aviso").style.display = "none";
   }
@@ -886,7 +1035,7 @@ body.dia input{border:2px solid #94a3b8}
     /* GPS impreciso nao conta como saida da rota */
     if (Math.sqrt(melhor) > Math.max(120, pos.prec + 60)) {
       fora++;
-      if (fora >= 3) $("aviso").style.display = "block";
+      if (fora >= 3) { $("aviso").style.display = "block"; esconderManobra(); }
       return;
     }
     fora = 0;
@@ -894,7 +1043,11 @@ body.dia input{border:2px solid #94a3b8}
     var frac = trajeto.total ? Math.max(0, 1 - andado / trajeto.total) : 0;
     rotulos(true);
     mostrarResumo(trajeto.dist * frac, trajeto.dur * frac);
-    if (trajeto.dist * frac < 40) status("Você chegou ao destino.");
+    if (trajeto.dist * frac < 40) {
+      status("Você chegou ao destino.");
+      esconderManobra();
+      if (falado.indexOf("|fim") < 0) { falado += "|fim"; falar("Você chegou ao destino"); }
+    } else mostrarManobra(1 - frac);
   }
 
   /* rede: XMLHttpRequest, pois o iOS 9 nao tem fetch */
@@ -946,12 +1099,12 @@ body.dia input{border:2px solid #94a3b8}
   function botaoLugar(caixa, lugar) {
     var b = document.createElement("button");
     b.type = "button"; b.className = "item"; b.textContent = lugar.nome;
-    b.onclick = function () { $("lista").innerHTML = ""; destino = lugar; calcular(); };
+    b.onclick = function () { $("lista").innerHTML = ""; fecharBusca(); destino = lugar; calcular(); };
     caixa.appendChild(b);
   }
   function mostrarRecentes() {
     var r = ler("sc_recentes", []), c = $("recentes"), i;
-    c.innerHTML = r.length ? "<p>Destinos recentes</p>" : "";
+    c.innerHTML = r.length ? "<p class=\"titulo\">Destinos recentes</p>" : "";
     for (i = 0; i < r.length; i++) botaoLugar(c, r[i]);
   }
   function lembrar(lugar) {
@@ -960,6 +1113,11 @@ body.dia input{border:2px solid #94a3b8}
     guardar("sc_recentes", r.slice(0, 5));
     mostrarRecentes();
   }
+
+  function abrirBusca() { $("busca").className = "aberta"; }
+  function fecharBusca() { $("busca").className = ""; $("destino").blur(); }
+  $("destino").onfocus = abrirBusca;
+  $("b-fechar").onclick = function () { $("lista").innerHTML = ""; $("destino").value = ""; fecharBusca(); };
 
   $("fbusca").onsubmit = function (ev) {
     ev.preventDefault();
@@ -970,6 +1128,7 @@ body.dia input{border:2px solid #94a3b8}
     if (Date.now() - ultimaBusca < 1100) return false;
     ultimaBusca = Date.now();
     var meu = ++pedido;
+    abrirBusca();
     status("Buscando...");
     $("lista").innerHTML = "";
     tentar(servicosBusca(q), function (r) {
@@ -1005,13 +1164,13 @@ body.dia input{border:2px solid #94a3b8}
   }
   function lerBRouter(j) {
     var f = j.features[0];
-    return { distance: +f.properties["track-length"], duration: +f.properties["total-time"], geometry: f.geometry };
+    return { distance: +f.properties["track-length"], duration: +f.properties["total-time"], geometry: f.geometry, dicas: f.properties.voicehints || [] };
   }
   function urlValhalla(a, b) {
     return "https://valhalla1.openstreetmap.de/route?json=" + encodeURIComponent(JSON.stringify({ locations: [a, b], costing: "auto", units: "kilometers" }));
   }
   function urlBRouter(a, b) {
-    return "https://brouter.de/brouter?lonlats=" + a.lon + "," + a.lat + "%7C" + b.lon + "," + b.lat + "&profile=car-fast&alternativeidx=0&format=geojson";
+    return "https://brouter.de/brouter?lonlats=" + a.lon + "," + a.lat + "%7C" + b.lon + "," + b.lat + "&profile=car-fast&alternativeidx=0&format=geojson&timode=2";
   }
   function calcular() {
     iniciarMapa();
@@ -1036,7 +1195,7 @@ body.dia input{border:2px solid #94a3b8}
       pino = L.circleMarker([destino.lat, destino.lon], { radius: 10, color: "#fff", weight: 3, fillColor: "#dc2626", fillOpacity: 1 }).addTo(mapa);
       definirSeguir(false);
       mapa.fitBounds(linha.getBounds(), { padding: [30, 30] });
-      prepararTrajeto(pts, rota.distance, rota.duration);
+      prepararTrajeto(pts, rota.distance, rota.duration, prepararManobras(rota.dicas, c));
       rotulos(false);
       mostrarResumo(rota.distance, rota.duration);
       $("resumo").style.display = "block";
@@ -1045,7 +1204,7 @@ body.dia input{border:2px solid #94a3b8}
       status(semGPS ? "Sem GPS: rota a partir do centro do mapa." : "Rota pronta. Tempo sem considerar o trânsito.");
       lembrar(destino);
       if (!semGPS) acompanhar();
-      $("lado").scrollTop = 0;
+      $("corpo").scrollTop = 0;
     }, function (e) { if (meu === pedido) status("Falha ao calcular a rota: " + e + "."); });
   }
   function limparDesenho() {
@@ -1053,31 +1212,278 @@ body.dia input{border:2px solid #94a3b8}
     if (pino) { mapa.removeLayer(pino); pino = null; }
   }
 
-  $("b-gps").onclick = function () { iniciarMapa(); ligarGPS(); };
-  $("b-seguir").onclick = function () {
-    definirSeguir(!seguir);
-    if (seguir) { iniciarMapa(); ligarGPS(); }
-  };
+  $("b-gps").onclick = function () { iniciarMapa(); definirSeguir(true); ligarGPS(); };
   $("b-recalc").onclick = function () {
-    if (!pos) { status("Ligue o GPS primeiro (Minha posição)."); return; }
+    if (!pos) { status("Ligue o GPS primeiro (botão Minha posição)."); return; }
     if (destino) calcular();
   };
   $("b-aviso").onclick = $("b-recalc").onclick;
   $("b-limpar").onclick = function () {
-    pedido++; destino = null; trajeto = null; limparDesenho();
+    pedido++; destino = null; trajeto = null; limparDesenho(); esconderManobra();
     $("aviso").style.display = "none";
     $("resumo").style.display = "none";
     $("b-recalc").disabled = true; $("b-limpar").disabled = true;
     status("Rota apagada.");
   };
 
-  /* ajustes */
-  if (ler("sc_dia", false)) document.body.className = "dia";
-  $("b-dia").onclick = function () {
-    var dia = document.body.className !== "dia";
-    document.body.className = dia ? "dia" : "";
-    guardar("sc_dia", dia);
+  function rotuloVoz() {
+    $("b-voz").setAttribute("aria-label", "Voz: " + (voz ? "sim" : "não"));
+    $("b-voz").className = voz ? "fab sel" : "fab";
+  }
+  $("b-voz").onclick = function () {
+    voz = !voz;
+    guardar("sc_voz", voz);
+    rotuloVoz();
+    /* no iOS a primeira fala precisa partir de um toque */
+    falar("Voz ativada");
+    status(voz ? "Voz ligada." : "Voz desligada.");
   };
+  rotuloVoz();
+
+  /* Spotify: login PKCE e controle do aparelho que esta tocando (Spotify Connect) */
+  var RETORNO = location.protocol + "//" + location.host + location.pathname;
+  var tocando = false, renovando = false;
+  function aviso(t) { texto("t-aviso", t); }
+  function sha256(texto) {
+    var primos = [], h = [], k = [], n, i, j;
+    for (n = 2; primos.length < 64; n++) {
+      for (i = 0; i < primos.length && n % primos[i]; i++) {}
+      if (i === primos.length) primos.push(n);
+    }
+    function frac(x) { return ((x - Math.floor(x)) * 4294967296) | 0; }
+    for (i = 0; i < 64; i++) { k[i] = frac(Math.pow(primos[i], 1 / 3)); if (i < 8) h[i] = frac(Math.sqrt(primos[i])); }
+    var m = [], bits = texto.length * 8;
+    for (i = 0; i < texto.length; i++) m[i >> 2] |= texto.charCodeAt(i) << (24 - (i % 4) * 8);
+    m[bits >> 5] |= 0x80 << (24 - bits % 32);
+    var fim = (((bits + 64) >> 9) << 4) + 15;
+    m[fim] = bits;
+    function r(x, c) { return (x >>> c) | (x << (32 - c)); }
+    for (j = 0; j <= fim; j += 16) {
+      var w = [], v = h.slice(0);
+      for (i = 0; i < 64; i++) {
+        w[i] = i < 16 ? m[j + i] | 0 : (w[i - 16] + (r(w[i - 15], 7) ^ r(w[i - 15], 18) ^ (w[i - 15] >>> 3)) + w[i - 7] + (r(w[i - 2], 17) ^ r(w[i - 2], 19) ^ (w[i - 2] >>> 10))) | 0;
+        var t1 = (v[7] + (r(v[4], 6) ^ r(v[4], 11) ^ r(v[4], 25)) + ((v[4] & v[5]) ^ (~v[4] & v[6])) + k[i] + w[i]) | 0;
+        var t2 = ((r(v[0], 2) ^ r(v[0], 13) ^ r(v[0], 22)) + ((v[0] & v[1]) ^ (v[0] & v[2]) ^ (v[1] & v[2]))) | 0;
+        v.pop(); v.unshift((t1 + t2) | 0); v[4] = (v[4] + t1) | 0;
+      }
+      for (i = 0; i < 8; i++) h[i] = (h[i] + v[i]) | 0;
+    }
+    var bin = "";
+    for (i = 0; i < 8; i++) for (j = 24; j >= 0; j -= 8) bin += String.fromCharCode((h[i] >>> j) & 255);
+    return btoa(bin).replace(/\+/g, "-").replace(/\//g, "_").replace(/=+$/, "");
+  }
+  function aleatorio(n) {
+    var abc = "ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789", a = new Uint8Array(n), r = "", i;
+    window.crypto.getRandomValues(a);
+    for (i = 0; i < n; i++) r += abc.charAt(a[i] % abc.length);
+    return r;
+  }
+  function formulario(o) {
+    return Object.keys(o).map(function (k) { return k + "=" + encodeURIComponent(o[k]); }).join("&");
+  }
+  function conectado() {
+    var sim = !!ler("sc_sp_renova", "");
+    $("s-config").style.display = sim ? "none" : "block";
+    $("s-busca").style.display = sim ? "block" : "none";
+    $("mini").style.display = sim ? "block" : "none";
+    $("mini-off").style.display = sim ? "none" : "block";
+    return sim;
+  }
+  function pedirToken(dados, depois) {
+    var x = new XMLHttpRequest();
+    x.open("POST", "https://accounts.spotify.com/api/token", true);
+    x.setRequestHeader("Content-Type", "application/x-www-form-urlencoded");
+    x.timeout = 15000;
+    x.onload = function () {
+      var j = {};
+      try { j = JSON.parse(x.responseText); } catch (e) {}
+      renovando = false;
+      if (j.access_token) {
+        guardar("sc_sp_token", j.access_token);
+        guardar("sc_sp_vence", Date.now() + (j.expires_in - 60) * 1000);
+        if (j.refresh_token) guardar("sc_sp_renova", j.refresh_token);
+        conectado();
+        if (depois) depois();
+      } else {
+        if (j.error === "invalid_grant") guardar("sc_sp_renova", "");
+        conectado();
+        aviso("Spotify recusou o acesso (" + (j.error_description || j.error || x.status) + "). Entre novamente.");
+      }
+    };
+    x.onerror = x.ontimeout = function () { renovando = false; aviso("Sem conexão com o Spotify."); };
+    x.send(formulario(dados));
+  }
+  /* caminho "/search..." usa a raiz da API; os demais sao do player */
+  function spotify(metodo, caminho, ok, corpo, semAparelho) {
+    if (!ler("sc_sp_renova", "")) return;
+    if (Date.now() > ler("sc_sp_vence", 0)) {
+      if (renovando) return;
+      renovando = true;
+      pedirToken({ grant_type: "refresh_token", refresh_token: ler("sc_sp_renova", ""), client_id: ler("sc_sp_id", "") },
+        function () { spotify(metodo, caminho, ok, corpo, semAparelho); });
+      return;
+    }
+    var x = new XMLHttpRequest();
+    var raiz = caminho.indexOf("/search") === 0 ? "https://api.spotify.com/v1" : "https://api.spotify.com/v1/me/player";
+    x.open(metodo, raiz + caminho, true);
+    x.setRequestHeader("Authorization", "Bearer " + ler("sc_sp_token", ""));
+    if (corpo) x.setRequestHeader("Content-Type", "application/json");
+    x.timeout = 15000;
+    x.onload = function () {
+      if (x.status === 401) { guardar("sc_sp_vence", 0); return; }
+      if (x.status === 404 && semAparelho) { semAparelho(); return; }
+      if (x.status === 404 || (metodo === "GET" && x.status === 204)) { aviso("Abra o Spotify no celular e toque uma música."); return; }
+      if (x.status === 403) { aviso("O Spotify não permitiu. Confira se a conta é Premium e está cadastrada no aplicativo."); return; }
+      if (x.status === 429) { aviso("Muitos pedidos. Aguarde um pouco."); return; }
+      if (x.status >= 300) { aviso("Erro do Spotify: HTTP " + x.status); return; }
+      aviso("");
+      var j = null;
+      if (metodo === "GET") { try { j = JSON.parse(x.responseText); } catch (e) {} }
+      if (ok) ok(j);
+    };
+    x.onerror = x.ontimeout = function () { aviso("Sem conexão com o Spotify."); };
+    x.send(corpo ? JSON.stringify(corpo) : null);
+  }
+  function pintarCapa(url) {
+    var c = document.querySelectorAll(".t-capa"), i;
+    for (i = 0; i < c.length; i++) c[i].style.backgroundImage = url ? "url(\"" + url + "\")" : "none";
+  }
+  function nomes(m) { return (m.artists || []).map(function (a) { return a.name; }).join(", "); }
+  function atualizarMusica() {
+    spotify("GET", "", function (j) {
+      if (!j) return;
+      tocando = j.is_playing;
+      classe("tocando", tocando);
+      var m = j.item;
+      if (!m) return;
+      texto("t-musica", m.name);
+      texto("t-artista", nomes(m));
+      var capas = m.album && m.album.images;
+      pintarCapa(capas && capas.length ? capas[capas.length > 1 ? 1 : 0].url : "");
+    });
+  }
+  /* toca a faixa escolhida e segue pelos demais resultados */
+  function tocar(uris, i) {
+    var corpo = { uris: uris, offset: { position: i } };
+    spotify("PUT", "/play", depoisDoComando, corpo, function () {
+      /* nenhum aparelho ativo: acorda o celular que estiver com o Spotify aberto */
+      spotify("GET", "/devices", function (j) {
+        var d = (j && j.devices) || [], alvo = null, k;
+        for (k = 0; k < d.length; k++) if (d[k].id && (!alvo || d[k].type === "Smartphone")) alvo = d[k];
+        if (!alvo) { aviso("Abra o Spotify no celular e tente de novo."); return; }
+        spotify("PUT", "/play?device_id=" + encodeURIComponent(alvo.id), depoisDoComando, corpo);
+      });
+    });
+  }
+  function mostrarFaixas(faixas) {
+    var c = $("m-lista"), uris = faixas.map(function (f) { return f.uri; });
+    c.innerHTML = "";
+    faixas.forEach(function (f, i) {
+      var b = document.createElement("button"), capa = document.createElement("div");
+      var nome = document.createElement("b"), art = document.createElement("span");
+      b.type = "button"; b.className = "faixa"; capa.className = "capa";
+      var im = f.album && f.album.images;
+      if (im && im.length) capa.style.backgroundImage = "url(\"" + im[im.length - 1].url + "\")";
+      nome.textContent = f.name; art.textContent = nomes(f) + (f.album && f.album.name ? " · " + f.album.name : "");
+      b.appendChild(capa); b.appendChild(nome); b.appendChild(art);
+      b.insertAdjacentHTML("beforeend", "<svg viewBox=\"0 0 24 24\" fill=\"currentColor\"><path d=\"M7 5v14l12-7z\"/></svg>");
+      b.onclick = function () {
+        var todas = c.querySelectorAll(".faixa"), k;
+        for (k = 0; k < todas.length; k++) todas[k].className = "faixa";
+        b.className = "faixa sel";
+        tocar(uris, i);
+      };
+      c.appendChild(b);
+    });
+  }
+  $("fmus").onsubmit = function (ev) {
+    ev.preventDefault();
+    var q = $("mus").value.replace(/^\s+|\s+$/g, "");
+    $("mus").blur();
+    if (!q) return false;
+    aviso("Buscando...");
+    spotify("GET", "/search?type=track&limit=10&q=" + encodeURIComponent(q), function (j) {
+      var r = (j && j.tracks && j.tracks.items) || [];
+      mostrarFaixas(r.filter(function (f) { return f && f.uri; }));
+      if (!r.length) aviso("Nada encontrado.");
+    });
+    return false;
+  };
+  function depoisDoComando() { setTimeout(atualizarMusica, 700); }
+  function ligarBotoes(classe, acao) {
+    var b = document.querySelectorAll(classe), i;
+    for (i = 0; i < b.length; i++) b[i].onclick = acao;
+  }
+  ligarBotoes(".sp-ant", function () { spotify("POST", "/previous", depoisDoComando); });
+  ligarBotoes(".sp-prox", function () { spotify("POST", "/next", depoisDoComando); });
+  ligarBotoes(".sp-play", function () {
+    /* consulta o estado antes, pois o celular pode ter sido pausado */
+    spotify("GET", "", function (j) {
+      spotify("PUT", j && j.is_playing ? "/pause" : "/play", depoisDoComando);
+    });
+  });
+  $("s-retorno").textContent = RETORNO;
+  $("s-id").value = ler("sc_sp_id", "");
+  $("s-entrar").onclick = function () {
+    var id = $("s-id").value.replace(/\s/g, "");
+    if (!/^[0-9a-f]{32}$/i.test(id)) { aviso("O Client ID tem 32 caracteres (letras e números)."); return; }
+    var segredo = aleatorio(64), estado = aleatorio(16);
+    guardar("sc_sp_id", id);
+    guardar("sc_sp_verificador", segredo);
+    guardar("sc_sp_estado", estado);
+    if (ler("sc_sp_verificador", "") !== segredo) { aviso("Desligue a navegação privada do Safari."); return; }
+    location.href = "https://accounts.spotify.com/authorize?" + formulario({
+      client_id: id, response_type: "code", redirect_uri: RETORNO, state: estado,
+      scope: "user-read-playback-state user-modify-playback-state",
+      code_challenge_method: "S256", code_challenge: sha256(segredo)
+    });
+  };
+  $("s-sair").onclick = function () {
+    guardar("sc_sp_renova", ""); guardar("sc_sp_token", ""); guardar("sc_sp_vence", 0);
+    conectado(); aviso("Desconectado.");
+  };
+  function retornoDoLogin() {
+    var q = {};
+    location.search.slice(1).split("&").forEach(function (par) {
+      var v = par.split("=");
+      q[v[0]] = decodeURIComponent(v[1] || "");
+    });
+    if (!q.code && !q.error) return;
+    try { history.replaceState(null, "", location.pathname); } catch (e) {}
+    location.hash = "spotify";
+    aba();
+    if (q.error || q.state !== ler("sc_sp_estado", "")) { aviso("Login não concluído. Tente de novo."); return; }
+    aviso("Conectando...");
+    pedirToken({ grant_type: "authorization_code", code: q.code, redirect_uri: RETORNO,
+      client_id: ler("sc_sp_id", ""), code_verifier: ler("sc_sp_verificador", "") }, atualizarMusica);
+  }
+  conectado();
+  retornoDoLogin();
+  window.addEventListener("hashchange", function () { if (location.hash === "#spotify") atualizarMusica(); }, false);
+  /* atualiza o nome da musica no mapa e na tela de musica */
+  setInterval(function () {
+    if (!document.hidden && (naTela() || location.hash === "#spotify")) atualizarMusica();
+  }, 6000);
+  atualizarMusica();
+
+  /* tema: automatico pelo horario ate o usuario escolher */
+  var tema = ler("sc_tema", "auto"), mapaEscuro = ler("sc_mapa_escuro", true);
+  function aplicarTema() {
+    var h = new Date().getHours();
+    classe("escuro", tema === "escuro" || (tema === "auto" && (h >= 19 || h < 6)));
+    classe("mapa-escuro", mapaEscuro);
+    $("b-auto").className = tema === "auto" ? "largo sel" : "largo";
+    $("b-auto").textContent = "Tema automático (escuro das 19h às 6h): " + (tema === "auto" ? "sim" : "não");
+    $("b-mapa").textContent = "Mapa escuro no tema escuro: " + (mapaEscuro ? "sim" : "não");
+  }
+  $("b-tema").onclick = function () {
+    tema = /(^| )escuro( |$)/.test(document.body.className) ? "claro" : "escuro";
+    guardar("sc_tema", tema); aplicarTema();
+  };
+  $("b-auto").onclick = function () { tema = "auto"; guardar("sc_tema", tema); aplicarTema(); };
+  $("b-mapa").onclick = function () { mapaEscuro = !mapaEscuro; guardar("sc_mapa_escuro", mapaEscuro); aplicarTema(); };
+  aplicarTema();
+  setInterval(aplicarTema, 60000);
   $("b-diag").onclick = function () {
     var testes = [
       ["Busca 1 (Nominatim)", "https://nominatim.openstreetmap.org/search?format=json&limit=1&q=Erechim"],
@@ -1087,6 +1493,8 @@ body.dia input{border:2px solid #94a3b8}
       ["Rota 3 (Valhalla)", urlValhalla({ lat: -27.63, lon: -52.27 }, { lat: -28.26, lon: -52.4 })],
       ["Rota 4 (BRouter)", urlBRouter({ lat: -27.63, lon: -52.27 }, { lat: -28.26, lon: -52.4 })],
       /* sem chave: "HTTP 401" ja prova que o iPad aceita a conexao */
+      ["Spotify conta", "https://accounts.spotify.com/api/token"],
+      ["Spotify controle", "https://api.spotify.com/v1/me/player"],
       ["Reserva TomTom", "https://api.tomtom.com/routing/1/calculateRoute/-27.63,-52.27:-28.26,-52.40/json"],
       ["Reserva GraphHopper", "https://graphhopper.com/api/1/route?point=-27.63,-52.27&point=-28.26,-52.40"]
     ];
