@@ -6,7 +6,7 @@
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black">
 <meta name="apple-mobile-web-app-title" content="SMART CAR">
-<title>SMART CAR 2.0</title>
+<title>SMART CAR 2.1</title>
 <style>/* required styles */
 
 .leaflet-pane,
@@ -803,6 +803,9 @@ body.escuro #celular{background:#0d1017;color:#f8fafc}
     <div class="caixa">
       <div id="s-config">
         <h2>Spotify</h2>
+        <p><b>Digite o código de liberação:</b></p>
+        <input id="s-codigo" type="text" placeholder="Código de 12 caracteres" autocorrect="off" autocapitalize="off">
+        <button type="button" id="s-liberar" class="largo ok">Liberar o Spotify</button>
         <p><b>Ligue pelo celular:</b> abra este mesmo endereço no celular, toque em <b>Entrar no Spotify</b> e envie o link para o seu e-mail. Depois abra o e-mail no iPad e toque no link.</p>
         <p>Se preferir, cole o link aqui:</p>
         <input id="s-link" type="text" placeholder="Link gerado no celular" autocorrect="off" autocapitalize="off">
@@ -836,7 +839,7 @@ body.escuro #celular{background:#0d1017;color:#f8fafc}
       <button type="button" id="b-mapa" class="largo">Mapa escuro: sim</button>
       <button type="button" id="b-diag" class="largo">Testar serviços de mapa</button>
       <p id="diag"></p>
-      <p>Versão 2.0 · Mapas © colaboradores do OpenStreetMap · Rotas BRouter, OSRM e Valhalla</p>
+      <p>Versão 2.1 · Mapas © colaboradores do OpenStreetMap · Rotas BRouter, OSRM e Valhalla</p>
     </div>
   </div>
 </div>
@@ -1490,6 +1493,29 @@ body.escuro #celular{background:#0d1017;color:#f8fafc}
   };
   $("c-entrar").onclick = function () { $("s-entrar").onclick(); };
   $("c-apagar").onclick = function () { $("s-sair").onclick(); mostrarCelular(); };
+
+  /* chave do Spotify cifrada: so abre com o codigo digitado no iPad */
+  var SELO = "FpuxqrL6s3+a9AHN85hkzCrr/4ToXMEzCHPd+u26dwKyqAL2CRncUiaAlsmRe4l38xlTl3dU2ZOxQjs2KNiOckSIY8e8Vr3J/sw1cWV1OPx1OSDkAuvpSA0oikpycgA3SxHtUs6YoUTyHbzWJuOvUv5XiypBxdQ14+Bm+OWNQ51ZQOmoJUa6", SAL = "305a1c7f5d1e7340";
+  function abrirSelo(codigo) {
+    var k = SAL, i, j = 0, fluxo = "", claro = "";
+    for (i = 0; i < 3000; i++) k = sha256(k + codigo + SAL);
+    var cifra = atob(SELO);
+    while (fluxo.length < cifra.length) fluxo += atob(sha256(k + j++).replace(/-/g, "+").replace(/_/g, "/") + "=");
+    for (i = 0; i < cifra.length; i++) claro += String.fromCharCode(cifra.charCodeAt(i) ^ fluxo.charCodeAt(i));
+    return claro.indexOf("SC1:") === 0 ? claro.slice(4) : "";
+  }
+  $("s-liberar").onclick = function () {
+    var codigo = $("s-codigo").value.toLowerCase().replace(/[^a-z0-9]/g, "");
+    $("s-codigo").blur();
+    if (codigo.length !== 12) { aviso("O código tem 12 letras e números."); return; }
+    aviso("Abrindo...");
+    setTimeout(function () {
+      var t = abrirSelo(codigo);
+      if (!t) { aviso("Código errado. Confira e tente de novo."); return; }
+      $("s-codigo").value = "";
+      receberLigacao("#ligar=" + encodeURIComponent(t));
+    }, 50);
+  };
 
   $("s-retorno").textContent = RETORNO;
   $("s-id").value = ler("sc_sp_id", "") || "d613a58845894c1da2f608546cb98559";
