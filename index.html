@@ -6,7 +6,7 @@
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black">
 <meta name="apple-mobile-web-app-title" content="SMART CAR">
-<title>SMART CAR 2.4</title>
+<title>SMART CAR 3.0</title>
 <style>/* required styles */
 
 .leaflet-pane,
@@ -655,75 +655,37 @@ body{font-family:-apple-system,"Helvetica Neue",Arial,sans-serif;background:#f6f
 #painel svg,#fabs svg,.faixa svg{width:26px;height:26px;vertical-align:middle}
 h2{margin:0 0 14px}
 p{line-height:1.45}
-#painel{position:absolute;top:0;bottom:0;left:0;width:360px;background:#f6f7f9}
-#cab{position:absolute;top:0;left:0;right:0;height:62px;padding:0 16px 0 24px;line-height:62px}
-#hora{float:left;font-size:26px;font-weight:bold}
-#data{float:left;margin-left:12px;font-size:15px;color:#7b8494}
-#b-tema{float:right;margin-top:9px;width:44px;height:44px;border-radius:22px}
 .i-lua{display:inline-block}.i-sol{display:none}
 body.escuro .i-lua{display:none}body.escuro .i-sol{display:inline-block}
-#corpo{position:absolute;top:62px;bottom:72px;left:0;right:0;overflow:auto;-webkit-overflow-scrolling:touch;padding:0 24px}
-#vel{display:block;text-align:center;font-family:"HelveticaNeue-UltraLight","Helvetica Neue",-apple-system,sans-serif;font-weight:200;font-size:132px;line-height:136px;letter-spacing:-4px}
-.kmh{text-align:center;font-size:13px;letter-spacing:4px;color:#7b8494;margin-bottom:12px}
 .cartao{background:#fff;border-radius:20px;box-shadow:0 4px 16px rgba(15,23,42,.08);padding:12px 16px;margin-bottom:10px}
-#manobra{display:none;height:98px}
 #m-seta{float:left;width:66px;font-size:52px;line-height:72px;color:#2f6bff}
 #m-dist{display:block;font-size:34px;font-weight:bold;line-height:42px}
 #m-texto{display:block;font-size:16px;color:#667085;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 #aviso{display:none;background:#b91c1c;color:#fff;font-weight:bold}
-#resumo{display:none;margin-bottom:10px}
-#resumo div{float:left;width:33.33%;text-align:center;font-size:13px;color:#7b8494}
-#resumo b{display:block;font-size:23px;color:#0f172a}
 .clear:after{content:"";display:block;clear:both}
 button,.btn{font-family:inherit;border:0;background:#eef0f5;color:#0f172a;font-size:18px;font-weight:bold;-webkit-appearance:none;cursor:pointer;padding:0}
-#viagem{display:none;position:absolute;left:14px;right:90px;bottom:24px;z-index:1001;text-align:center}
-#viagem button{display:inline-block;vertical-align:middle;min-height:64px;margin:0 6px;padding:0 24px;border:0;border-radius:32px;font-size:21px;font-weight:bold;color:#fff;box-shadow:0 3px 12px rgba(0,0,0,.35)}
 #b-iniciar{background:#15803d}
 #b-cancelar{background:#b91c1c}
-#viagem.andando{text-align:left}
-#viagem.andando #b-iniciar{display:none}
-#viagem~#status{bottom:100px}
 .largo{display:block;width:100%;min-height:52px;margin-top:10px;border-radius:14px}
 button.ok{background:#2f6bff;color:#fff}
 button:disabled{opacity:.45}
 button.sel{background:#2f6bff;color:#fff}
 input{width:100%;height:56px;font-size:20px;padding:0 16px;border:0;border-radius:16px;-webkit-appearance:none;background:#fff;color:#0f172a;font-family:inherit}
 .capa{background:#c7cede;background-size:cover;background-position:center;border-radius:12px}
-.linha-mus{height:52px;margin-bottom:6px}
-.linha-mus .capa{float:left;width:52px;height:52px;margin-right:12px}
 .t-musica{font-weight:bold;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .t-artista{color:#7b8494;font-size:15px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .ctl{text-align:center;white-space:nowrap}
-.rd{display:inline-block;vertical-align:middle;width:46px;height:46px;border-radius:23px;margin:0 3px}
-.rd.grande{width:60px;height:60px;border-radius:30px;background:#0f172a;color:#fff}
 .i-play{display:inline-block}.i-pause{display:none}
 body.tocando .i-play{display:none}body.tocando .i-pause{display:inline-block}
-#mini{display:none}
-#mini-off{display:block;text-align:center;text-decoration:none;color:#2f6bff;font-weight:bold;line-height:34px}
-#p-musica{display:none;text-align:center;padding-top:14px;padding-bottom:14px}
-#p-musica .capa{width:170px;height:170px;margin:0 auto 12px;border-radius:20px}
-#p-musica .t-musica{font-size:22px}
-#p-musica .ctl{margin-top:14px}
-#mus-curva{margin-top:12px;color:#2f6bff;font-weight:bold;font-size:17px}
 .t-aviso{color:#b45309;font-size:14px;margin-top:6px}
 .t-aviso:empty{display:none}
-body.t-spotify #p-inicio{display:none}
-body.t-spotify #p-musica{display:block}
-#nav{position:absolute;left:0;right:0;bottom:0;height:72px;padding:0 12px}
-#nav a{float:left;width:25%;height:66px;text-align:center;text-decoration:none;color:#9aa2b1;padding-top:12px}
-#nav a span{display:block;font-size:12px;margin-top:3px}
-#nav a.on{color:#2f6bff}
-#area{position:absolute;top:0;bottom:0;left:360px;right:0}
 #map{position:absolute;top:0;bottom:0;left:0;right:0;background:#ddd}
-#busca{position:absolute;top:14px;left:14px;width:380px;max-width:80%;z-index:1000}
 #busca input{box-shadow:0 4px 14px rgba(0,0,0,.18)}
 #b-fechar{display:none;position:absolute;top:6px;right:6px;width:44px;height:44px;border-radius:22px;font-size:22px}
 #resultados{display:none;margin-top:8px;max-height:360px;overflow:auto;-webkit-overflow-scrolling:touch}
 #busca.aberta #resultados,#busca.aberta #b-fechar{display:block}
 .item{display:block;width:100%;text-align:left;font-weight:normal;font-size:16px;background:#fff;padding:12px 16px;margin-bottom:6px;border-radius:14px;box-shadow:0 2px 8px rgba(0,0,0,.14)}
 .titulo{font-size:13px;color:#475569;background:#fff;border-radius:10px;padding:4px 12px;display:inline-block;margin:0 0 6px}
-#status{display:none;position:absolute;left:14px;bottom:24px;max-width:70%;z-index:1000;background:rgba(15,23,42,.88);color:#fff;border-radius:14px;padding:10px 16px;font-size:15px}
-#fabs{position:absolute;right:14px;bottom:30px;z-index:1000}
 .fab{display:block;width:58px;height:58px;border-radius:29px;margin-top:10px;background:#fff;box-shadow:0 4px 14px rgba(0,0,0,.22)}
 .fab:disabled{display:none}
 .fab.sel{background:#2f6bff}
@@ -733,7 +695,7 @@ body.t-spotify #p-musica{display:block}
 #r-lista button{float:left;width:48%;margin:0 1% 10px;min-height:68px}
 #r-lista button.on{background:#2f6bff;color:#fff}
 body.escuro #r-lista button.on{background:#2f6bff}
-.sec{display:none;position:absolute;top:0;left:0;right:0;bottom:0;z-index:1100;background:#eceef3;overflow:auto;-webkit-overflow-scrolling:touch;padding:18px}
+.sec{display:none;position:absolute;top:0;left:0;right:0;bottom:0;z-index:1100;background:#eceef3;overflow:auto;-webkit-overflow-scrolling:touch;padding:18px 18px 136px}
 .sec:target{display:block}
 .caixa{max-width:600px;margin:0 auto}
 #fmus{position:relative;padding-right:116px}
@@ -745,56 +707,100 @@ body.escuro #r-lista button.on{background:#2f6bff}
 .faixa svg{position:absolute;right:18px;top:22px;color:#2f6bff}
 .faixa.sel{background:#dbe6ff;color:#0f172a}
 body.escuro{background:#0d1017;color:#f8fafc}
-body.escuro #painel{background:#0d1017}
 body.escuro .cartao,body.escuro input,body.escuro .item,body.escuro .titulo,body.escuro .faixa,body.escuro .fab{background:#181d28;color:#f8fafc}
 body.escuro button{background:#262e3e;color:#f8fafc}
 body.escuro .faixa,body.escuro .fab,body.escuro .item{background:#181d28}
 body.escuro button.ok,body.escuro button.sel,body.escuro .fab.sel{background:#3b82f6;color:#fff}
 body.escuro .faixa.sel{background:#233a63}
-body.escuro .rd.grande{background:#f8fafc;color:#0d1017}
-body.escuro #resumo b{color:#f8fafc}
 body.escuro #aviso{background:#b91c1c}
 body.escuro .sec{background:#12161f}
-body.escuro #m-seta,body.escuro #nav a.on,body.escuro #mus-curva,body.escuro #mini-off,body.escuro .faixa svg{color:#5b9bff}
 body.escuro #m-texto{color:#aab2c5}
 body.escuro.mapa-escuro .leaflet-tile{-webkit-filter:invert(100%) hue-rotate(180deg) brightness(90%) contrast(90%);filter:invert(100%) hue-rotate(180deg) brightness(90%) contrast(90%)}
 body.escuro.mapa-escuro #map{background:#1a1f2b}
-@media (max-width:900px){#painel{width:290px}#area{left:290px}#corpo{padding:0 12px}#vel{font-size:112px}.rd{width:40px;height:40px;margin:0 1px}.rd.grande{width:50px;height:50px}#mini{padding-left:8px;padding-right:8px}#p-musica{padding-left:8px;padding-right:8px}#cab{padding:0 10px 0 14px}#data{display:none}}
 #celular{display:none;position:fixed;top:0;left:0;right:0;bottom:0;z-index:3000;overflow:auto;background:#f6f7f9;color:#0f172a;padding:24px}
 #celular textarea{width:100%;margin-top:12px;font-size:13px;border:0;border-radius:12px;padding:10px;background:#fff;color:#0f172a}
 .botao{text-align:center;text-decoration:none;line-height:52px;font-weight:bold;border-radius:14px;background:#2f6bff;color:#fff}
 body.escuro #celular{background:#0d1017;color:#f8fafc}
+
+/* layout A: mapa em tela cheia com cartoes flutuantes */
+#area{position:absolute;top:0;bottom:0;left:0;right:0}
+#cab{position:absolute;top:14px;right:14px;z-index:1050;background:#fff;border-radius:20px;box-shadow:0 4px 16px rgba(15,23,42,.18);padding:8px 14px;text-align:right;min-width:190px}
+#hora{font-size:30px;font-weight:bold;vertical-align:middle}
+#b-tema{display:inline-block;vertical-align:middle;margin-left:12px;width:44px;height:44px;border-radius:22px}
+#data{font-size:14px;color:#64748b}
+#clima{font-size:14px;color:#64748b}
+#clima:not(:empty):before{content:" · "}
+#manobra,#aviso{position:absolute;top:14px;left:14px;width:340px;z-index:1050;margin:0}
+#manobra{display:none;height:98px}
+#busca{position:absolute;display:none;top:14px;left:14px;width:400px;max-width:80%;z-index:1080}
+#busca.aberta{display:block}
+#velo{position:absolute;left:14px;bottom:132px;width:112px;height:112px;border-radius:56px;z-index:1050;text-align:center;padding:20px 0 0;margin:0}
+#vel{display:block;font-size:46px;font-weight:bold;line-height:50px}
+.kmh{font-size:13px;color:#64748b}
+#resumo{display:none;position:absolute;left:138px;bottom:132px;width:350px;z-index:1050;margin:0;padding:10px 6px;overflow:hidden}
+#resumo div{float:left;width:33.33%;text-align:center;font-size:13px;color:#64748b}
+#resumo b{display:block;font-size:23px;color:#0f172a}
+#mus-curva{display:none;position:absolute;top:14px;right:14px;z-index:1200;background:#0f172a;color:#fff;border-radius:16px;padding:10px 18px;font-size:22px;font-weight:bold}
+body.t-sec #mus-curva:not(:empty){display:block}
+#dock{position:absolute;left:14px;right:14px;bottom:14px;height:104px;z-index:1150;margin:0;padding:0 12px;border-radius:26px}
+#mini{display:none;float:left;height:104px}
+#mini .capa{display:block;float:left;width:68px;height:68px;margin:18px 12px 0 0}
+.linha-mus{float:left;width:170px;padding-top:30px;line-height:22px}
+.ctl{text-align:center;white-space:nowrap}
+#mini .ctl{float:left;padding-top:21px;margin-left:6px}
+.rd{display:inline-block;vertical-align:middle;width:54px;height:54px;border-radius:27px;margin:0 4px}
+.rd.grande{width:62px;height:62px;border-radius:31px;background:#2f6bff;color:#fff}
+#mini .t-aviso{position:fixed;top:128px;right:14px;max-width:320px;z-index:1200;background:#fff;border-radius:12px;padding:8px 12px;margin:0;box-shadow:0 4px 14px rgba(0,0,0,.25)}
+#mini .t-aviso:empty{display:none}
+#mini-off{float:left;display:block;line-height:104px;padding:0 20px;text-decoration:none;color:#2f6bff;font-weight:bold}
+#nav{float:right;padding-top:20px}
+#nav a,#nav button{display:inline-block;vertical-align:top;height:64px;min-width:78px;line-height:64px;margin-left:8px;padding:0 8px;border-radius:18px;background:#eef0f5;color:#0f172a;font-size:17px;font-weight:bold;text-align:center;text-decoration:none}
+#nav a.on{background:#2f6bff;color:#fff}
+#n-inicio{display:none!important}
+body.t-sec #n-inicio{display:inline-block!important}
+body.t-sec #b-casa,body.t-sec #b-buscar{display:none}
+body.t-sec #cab,body.t-sec #velo,body.t-sec #resumo,body.t-sec #manobra,body.t-sec #aviso{visibility:hidden}
+#viagem{display:none;position:absolute;right:14px;bottom:132px;z-index:1060;text-align:right}
+#viagem~#status{bottom:262px}
+#status{display:none;position:absolute;left:14px;bottom:262px;max-width:60%;z-index:1040;background:rgba(15,23,42,.88);color:#fff;border-radius:14px;padding:10px 16px;font-size:15px}
+#viagem button{display:inline-block;vertical-align:middle;min-height:64px;margin-left:10px;padding:0 24px;border:0;border-radius:32px;font-size:21px;font-weight:bold;color:#fff;box-shadow:0 3px 12px rgba(0,0,0,.35)}
+#viagem.andando #b-iniciar{display:none}
+#fabs{position:absolute;right:14px;top:114px;z-index:1000}
+#b-limpar{display:none!important}
+.leaflet-bottom{bottom:118px}
+body.escuro #cab,body.escuro #nav a,body.escuro #nav button{color:#f8fafc}
+body.escuro #cab{background:#181d28}
+body.escuro #nav a,body.escuro #nav button,body.escuro #mini .t-aviso{background:#262e3e;color:#f8fafc}
+body.escuro #nav a.on{background:#3b82f6}
+body.escuro #resumo b{color:#f8fafc}
+body.escuro #m-seta,body.escuro #mini-off,body.escuro .faixa svg{color:#5b9bff}
+@media (max-width:900px){#dock{height:188px}#mini{width:100%;height:96px}.linha-mus{width:300px}#mini-off{width:100%;text-align:center;line-height:96px}#nav{clear:both;float:none;text-align:center;padding-top:8px}#velo,#resumo{bottom:216px}#viagem{bottom:340px}#status,#viagem~#status{bottom:420px}.leaflet-bottom{bottom:202px}.sec{padding-bottom:220px}#mini .t-aviso{top:auto;bottom:216px}}
 </style>
 </head>
 <body>
 <div id="painel">
-  <div id="cab"><span id="hora">--:--</span><span id="data"></span><button type="button" id="b-tema" aria-label="Alternar tema claro e escuro"><svg class="i-lua" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 14.5A8.5 8.5 0 0 1 9.5 4 8.5 8.5 0 1 0 20 14.5z"/></svg><svg class="i-sol" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3M5 5l2 2M17 17l2 2M19 5l-2 2M7 17l-2 2"/></svg></button></div>
+  <div id="cab"><div><span id="hora">--:--</span><button type="button" id="b-tema" aria-label="Alternar tema claro e escuro"><svg class="i-lua" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 14.5A8.5 8.5 0 0 1 9.5 4 8.5 8.5 0 1 0 20 14.5z"/></svg><svg class="i-sol" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3M5 5l2 2M17 17l2 2M19 5l-2 2M7 17l-2 2"/></svg></button></div><div><span id="data"></span><span id="clima"></span></div></div>
   <div id="corpo">
-    <div id="p-inicio">
-      <span id="vel">--</span><div class="kmh">KM/H</div>
-      <div id="aviso" class="cartao">Você saiu da rota.<button type="button" id="b-aviso" class="largo">Recalcular</button></div>
-      <div id="manobra" class="cartao"><span id="m-seta"></span><span id="m-dist"></span><span id="m-texto"></span></div>
-      <div id="resumo" class="clear">
-        <div><b id="r-tempo">—</b><span id="l-tempo">tempo</span></div>
-        <div><b id="r-dist">—</b><span id="l-dist">distância</span></div>
-        <div><b id="r-cheg">--:--</b>chegada</div>
-      </div>
-      <div id="mini" class="cartao">
-        <div class="linha-mus"><div class="capa t-capa"></div><div class="t-musica">Spotify</div><div class="t-artista">no celular</div></div>
-        <div class="ctl"><button type="button" class="rd sp-menos" aria-label="Abaixar volume"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 9v6h4l5 4V5L7 9z"/><path d="M15 12h7"/></svg></button><button type="button" class="rd sp-ant" aria-label="Anterior"><svg class="" viewBox="0 0 24 24" fill="currentColor"><path d="M19 5v14L9 12zM5 5h3v14H5z"/></svg></button><button type="button" class="rd grande sp-play" aria-label="Tocar ou pausar"><svg class="i-pause" viewBox="0 0 24 24" fill="currentColor"><path d="M7 5h4v14H7zM14 5h4v14h-4z"/></svg><svg class="i-play" viewBox="0 0 24 24" fill="currentColor"><path d="M7 5v14l12-7z"/></svg></button><button type="button" class="rd sp-prox" aria-label="Próxima"><svg class="" viewBox="0 0 24 24" fill="currentColor"><path d="M5 5v14l10-7zM16 5h3v14h-3z"/></svg></button><button type="button" class="rd sp-mais" aria-label="Aumentar volume"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 9v6h4l5 4V5L7 9z"/><path d="M15 12h7M18.5 8.5v7"/></svg></button></div>
+    <div id="aviso" class="cartao">Você saiu da rota.<button type="button" id="b-aviso" class="largo">Recalcular</button></div>
+    <div id="manobra" class="cartao"><span id="m-seta"></span><span id="m-dist"></span><span id="m-texto"></span></div>
+    <div id="velo" class="cartao"><span id="vel">--</span><div class="kmh">km/h</div></div>
+    <div id="resumo" class="cartao">
+      <div><b id="r-tempo">—</b><span id="l-tempo">tempo</span></div>
+      <div><b id="r-dist">—</b><span id="l-dist">distância</span></div>
+      <div><b id="r-cheg">--:--</b>chegada</div>
+    </div>
+    <span id="mus-curva"></span>
+    <div id="dock" class="cartao">
+      <div id="mini">
+        <a class="capa t-capa" href="#spotify" aria-label="Abrir música"></a>
+        <div class="linha-mus"><div class="t-musica">Spotify</div><div class="t-artista">no celular</div></div>
+        <div class="ctl"><button type="button" class="rd sp-ant" aria-label="Anterior"><svg class="" viewBox="0 0 24 24" fill="currentColor"><path d="M19 5v14L9 12zM5 5h3v14H5z"/></svg></button><button type="button" class="rd grande sp-play" aria-label="Tocar ou pausar"><svg class="i-pause" viewBox="0 0 24 24" fill="currentColor"><path d="M7 5h4v14H7zM14 5h4v14h-4z"/></svg><svg class="i-play" viewBox="0 0 24 24" fill="currentColor"><path d="M7 5v14l12-7z"/></svg></button><button type="button" class="rd sp-prox" aria-label="Próxima"><svg class="" viewBox="0 0 24 24" fill="currentColor"><path d="M5 5v14l10-7zM16 5h3v14h-3z"/></svg></button></div>
         <div class="t-aviso"></div>
       </div>
-      <a id="mini-off" class="cartao" href="#spotify">Conectar o Spotify</a>
-    </div>
-    <div id="p-musica" class="cartao">
-      <div class="capa t-capa"></div>
-      <div class="t-musica">Spotify</div><div class="t-artista">no celular</div>
-      <div class="ctl"><button type="button" class="rd sp-menos" aria-label="Abaixar volume"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 9v6h4l5 4V5L7 9z"/><path d="M15 12h7"/></svg></button><button type="button" class="rd sp-ant" aria-label="Anterior"><svg class="" viewBox="0 0 24 24" fill="currentColor"><path d="M19 5v14L9 12zM5 5h3v14H5z"/></svg></button><button type="button" class="rd grande sp-play" aria-label="Tocar ou pausar"><svg class="i-pause" viewBox="0 0 24 24" fill="currentColor"><path d="M7 5h4v14H7zM14 5h4v14h-4z"/></svg><svg class="i-play" viewBox="0 0 24 24" fill="currentColor"><path d="M7 5v14l12-7z"/></svg></button><button type="button" class="rd sp-prox" aria-label="Próxima"><svg class="" viewBox="0 0 24 24" fill="currentColor"><path d="M5 5v14l10-7zM16 5h3v14h-3z"/></svg></button><button type="button" class="rd sp-mais" aria-label="Aumentar volume"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 9v6h4l5 4V5L7 9z"/><path d="M15 12h7M18.5 8.5v7"/></svg></button></div>
-      <div class="t-aviso"></div>
-      <div id="mus-curva"></div>
+      <a id="mini-off" href="#spotify">Conectar o Spotify</a>
+      <div id="nav"><a href="#inicio" id="n-inicio">Mapa</a><a href="#spotify" id="n-spotify">Música</a><a href="#radio" id="n-radio">Rádio</a><button type="button" id="b-casa">Casa</button><button type="button" id="b-buscar">Buscar</button><a href="#ajustes" id="n-ajustes">Ajustes</a></div>
     </div>
   </div>
-  <div id="nav"><a href="#inicio" id="n-inicio" aria-label="Mapa"><svg class="" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l7 18-7-4-7 4z"/></svg><span>Mapa</span></a><a href="#spotify" id="n-spotify" aria-label="Música"><svg class="" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 18V5l11-2v13"/><circle cx="6" cy="18" r="3"/><circle cx="17" cy="16" r="3"/></svg><span>Música</span></a><a href="#radio" id="n-radio" aria-label="Rádio"><svg class="" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="9" width="18" height="11" rx="2"/><path d="M7 9l11-5"/><circle cx="8" cy="14.5" r="2"/></svg><span>Rádio</span></a><a href="#ajustes" id="n-ajustes" aria-label="Ajustes"><svg class="" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 7h16M4 17h16"/><circle cx="9" cy="7" r="2.5"/><circle cx="15" cy="17" r="2.5"/></svg><span>Ajustes</span></a></div>
 </div>
 
 <div id="area">
@@ -851,9 +857,10 @@ body.escuro #celular{background:#0d1017;color:#f8fafc}
       <h2>Ajustes</h2>
       <button type="button" id="b-auto" class="largo">Tema automático</button>
       <button type="button" id="b-mapa" class="largo">Mapa escuro: sim</button>
+      <button type="button" id="b-semcasa" class="largo">Apagar endereço de casa</button>
       <button type="button" id="b-diag" class="largo">Testar serviços de mapa</button>
       <p id="diag"></p>
-      <p>Versão 2.4 · Mapas © colaboradores do OpenStreetMap · Rotas BRouter, OSRM e Valhalla</p>
+      <p>Versão 3.0 · Mapas © colaboradores do OpenStreetMap · Rotas BRouter, OSRM e Valhalla</p>
     </div>
   </div>
 </div>
@@ -924,7 +931,6 @@ body.escuro #celular{background:#0d1017;color:#f8fafc}
   function iniciarMapa() {
     if (mapa) { mapa.invalidateSize(); return; }
     mapa = L.map("map", { zoomControl: false }).setView([-27.6342, -52.2739], 13);
-    L.control.zoom({ position: "topright" }).addTo(mapa);
     L.tileLayer("https://tile.openstreetmap.org/{z}/{x}/{y}.png", {
       maxZoom: 19, attribution: "&copy; OpenStreetMap"
     }).addTo(mapa);
@@ -939,12 +945,22 @@ body.escuro #celular{background:#0d1017;color:#f8fafc}
     var h = naTela() ? "inicio" : location.hash.slice(1);
     var nomes = ["inicio", "spotify", "radio", "ajustes"];
     for (var i = 0; i < nomes.length; i++) $("n-" + nomes[i]).className = nomes[i] === h ? "on" : "";
-    classe("t-spotify", h === "spotify");
+    classe("t-sec", h !== "inicio");
     window.scrollTo(0, 0);
     if (h === "inicio") if (!/[?&]celular/.test(location.search) && Math.min(screen.width, screen.height) >= 600) setTimeout(function () { iniciarMapa(); desenharEu(); }, 60);
   }
   window.addEventListener("hashchange", aba, false);
   window.addEventListener("resize", function () { if (mapa) mapa.invalidateSize(); }, false);
+
+  /* temperatura no local (Open-Meteo); se o aparelho recusar, o campo fica vazio */
+  var horaClima = 0;
+  function atualizarClima() {
+    if (!pos || Date.now() - horaClima < 900000) return;
+    horaClima = Date.now();
+    pedirJSON("https://api.open-meteo.com/v1/forecast?latitude=" + pos.lat.toFixed(3) + "&longitude=" + pos.lon.toFixed(3) + "&current_weather=true", function (j) {
+      if (j && j.current_weather) $("clima").textContent = Math.round(j.current_weather.temperature) + "°";
+    }, function () { horaClima = Date.now() - 840000; });
+  }
 
   /* GPS */
   function definirSeguir(v) {
@@ -977,6 +993,7 @@ body.escuro #celular{background:#0d1017;color:#f8fafc}
       if (primeira) status("GPS ativo (precisão de " + Math.round(pos.prec) + " m).");
       desenharEu();
       acompanhar();
+      atualizarClima();
     }, function (e) {
       status(e.code === 1 ? "Localização não autorizada. Libere em Ajustes do iPad." : "Sem sinal de GPS. Tente em local aberto.");
       if (e.code === 1 && watch !== null) { navigator.geolocation.clearWatch(watch); watch = null; }
@@ -1142,7 +1159,7 @@ body.escuro #celular{background:#0d1017;color:#f8fafc}
   function botaoLugar(caixa, lugar) {
     var b = document.createElement("button");
     b.type = "button"; b.className = "item"; b.textContent = lugar.nome;
-    b.onclick = function () { $("lista").innerHTML = ""; fecharBusca(); destino = lugar; navegando = false; calcular(); };
+    b.onclick = function () { $("lista").innerHTML = ""; fecharBusca(); if (marcandoCasa) { marcandoCasa = false; guardar("sc_casa", lugar); } destino = lugar; navegando = false; calcular(); };
     caixa.appendChild(b);
   }
   function mostrarRecentes() {
@@ -1157,10 +1174,21 @@ body.escuro #celular{background:#0d1017;color:#f8fafc}
     mostrarRecentes();
   }
 
+  var marcandoCasa = false;
   function abrirBusca() { $("busca").className = "aberta"; }
   function fecharBusca() { $("busca").className = ""; $("destino").blur(); }
   $("destino").onfocus = abrirBusca;
-  $("b-fechar").onclick = function () { $("lista").innerHTML = ""; $("destino").value = ""; fecharBusca(); };
+  $("b-buscar").onclick = function () { marcandoCasa = false; abrirBusca(); $("destino").focus(); };
+  $("b-casa").onclick = function () {
+    var casa = ler("sc_casa", null);
+    if (casa) { fecharBusca(); destino = casa; navegando = false; calcular(); return; }
+    marcandoCasa = true;
+    abrirBusca();
+    $("destino").focus();
+    status("Busque o endereço de casa e toque nele para salvar.");
+  };
+  $("b-semcasa").onclick = function () { guardar("sc_casa", null); $("diag").textContent = "Endereço de casa apagado."; };
+  $("b-fechar").onclick = function () { marcandoCasa = false; $("lista").innerHTML = ""; $("destino").value = ""; fecharBusca(); };
 
   $("fbusca").onsubmit = function (ev) {
     ev.preventDefault();
@@ -1237,7 +1265,7 @@ body.escuro #celular{background:#0d1017;color:#f8fafc}
       linha = L.polyline(pts, { color: "#2563eb", weight: 7, opacity: 0.8 }).addTo(mapa);
       pino = L.circleMarker([destino.lat, destino.lon], { radius: 10, color: "#fff", weight: 3, fillColor: "#dc2626", fillOpacity: 1 }).addTo(mapa);
       definirSeguir(false);
-      mapa.fitBounds(linha.getBounds(), { padding: [30, 30] });
+      mapa.fitBounds(linha.getBounds(), { paddingTopLeft: [40, 130], paddingBottomRight: [90, window.innerWidth <= 900 ? 360 : 260] });
       prepararTrajeto(pts, rota.distance, rota.duration, prepararManobras(rota.dicas, c));
       semOrigem = semGPS;
       mostrarViagem();
@@ -1487,23 +1515,6 @@ body.escuro #celular{background:#0d1017;color:#f8fafc}
   }
   ligarBotoes(".sp-ant", function () { spotify("POST", "/previous", depoisDoComando); });
   ligarBotoes(".sp-prox", function () { spotify("POST", "/next", depoisDoComando); });
-  /* volume do Spotify no celular (o iPad nao controla o proprio volume pela pagina) */
-  var volAlvo = null, volHora = 0;
-  function mudarVolume(passo) {
-    function enviar(v) {
-      volAlvo = Math.max(0, Math.min(100, v)); volHora = Date.now();
-      spotify("PUT", "/volume?volume_percent=" + volAlvo, function () { aviso("Volume " + volAlvo + "%"); });
-    }
-    if (volAlvo !== null && Date.now() - volHora < 4000) { enviar(volAlvo + passo); return; }
-    spotify("GET", "", function (j) {
-      var d = j && j.device;
-      if (!d) { aviso("Abra o Spotify no celular e toque uma música."); return; }
-      if (d.supports_volume === false || d.volume_percent === null) { aviso("Este aparelho não deixa mudar o volume por aqui."); return; }
-      enviar(d.volume_percent + passo);
-    });
-  }
-  ligarBotoes(".sp-menos", function () { mudarVolume(-10); });
-  ligarBotoes(".sp-mais", function () { mudarVolume(10); });
   ligarBotoes(".sp-play", function () {
     /* consulta o estado antes, pois o celular pode ter sido pausado */
     spotify("GET", "", function (j) {
