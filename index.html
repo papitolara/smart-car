@@ -1423,7 +1423,7 @@ body.escuro.mapa-escuro #map{background:#1a1f2b}
     });
   });
   $("s-retorno").textContent = RETORNO;
-  $("s-id").value = ler("sc_sp_id", "");
+  $("s-id").value = ler("sc_sp_id", "") || "d613a58845894c1da2f608546cb98559";
   $("s-entrar").onclick = function () {
     var id = $("s-id").value.replace(/\s/g, "");
     if (!/^[0-9a-f]{32}$/i.test(id)) { aviso("O Client ID tem 32 caracteres (letras e números)."); return; }
