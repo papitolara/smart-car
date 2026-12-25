@@ -6,7 +6,7 @@
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black">
 <meta name="apple-mobile-web-app-title" content="SMART CAR">
-<title>SMART CAR 1.9</title>
+<title>SMART CAR 2.0</title>
 <style>/* required styles */
 
 .leaflet-pane,
@@ -747,6 +747,10 @@ body.escuro #m-texto{color:#aab2c5}
 body.escuro.mapa-escuro .leaflet-tile{-webkit-filter:invert(100%) hue-rotate(180deg) brightness(90%) contrast(90%);filter:invert(100%) hue-rotate(180deg) brightness(90%) contrast(90%)}
 body.escuro.mapa-escuro #map{background:#1a1f2b}
 @media (max-width:900px){#painel{width:290px}#area{left:290px}#corpo{padding:0 12px}#vel{font-size:112px}.rd{width:46px;height:46px;margin:0 3px}.rd.grande{width:56px;height:56px}#cab{padding:0 10px 0 14px}#data{display:none}}
+#celular{display:none;position:fixed;top:0;left:0;right:0;bottom:0;z-index:3000;overflow:auto;background:#f6f7f9;color:#0f172a;padding:24px}
+#celular textarea{width:100%;margin-top:12px;font-size:13px;border:0;border-radius:12px;padding:10px;background:#fff;color:#0f172a}
+.botao{text-align:center;text-decoration:none;line-height:52px;font-weight:bold;border-radius:14px;background:#2f6bff;color:#fff}
+body.escuro #celular{background:#0d1017;color:#f8fafc}
 </style>
 </head>
 <body>
@@ -799,10 +803,14 @@ body.escuro.mapa-escuro #map{background:#1a1f2b}
     <div class="caixa">
       <div id="s-config">
         <h2>Spotify</h2>
-        <p>Cole o <b>Client ID</b> do seu aplicativo Spotify. Exige conta Premium.</p>
+        <p><b>Ligue pelo celular:</b> abra este mesmo endereço no celular, toque em <b>Entrar no Spotify</b> e envie o link para o seu e-mail. Depois abra o e-mail no iPad e toque no link.</p>
+        <p>Se preferir, cole o link aqui:</p>
+        <input id="s-link" type="text" placeholder="Link gerado no celular" autocorrect="off" autocapitalize="off">
+        <button type="button" id="s-usar" class="largo ok">Conectar com o link</button>
+        <p>Entrar direto neste aparelho (trava em iPad antigo):</p>
         <input id="s-id" type="text" placeholder="Client ID (32 caracteres)" autocorrect="off" autocapitalize="off">
-        <button type="button" id="s-entrar" class="largo ok">Entrar no Spotify</button>
-        <p>Endereço de retorno a cadastrar:<br><b id="s-retorno"></b></p>
+        <button type="button" id="s-entrar" class="largo">Entrar neste aparelho</button>
+        <p>Endereço de retorno:<br><b id="s-retorno"></b></p>
       </div>
       <div id="s-busca" style="display:none">
         <form id="fmus" action="#spotify"><input id="mus" type="text" placeholder="Música ou artista" autocorrect="off"><button type="submit" class="ok">Buscar</button></form>
@@ -828,9 +836,27 @@ body.escuro.mapa-escuro #map{background:#1a1f2b}
       <button type="button" id="b-mapa" class="largo">Mapa escuro: sim</button>
       <button type="button" id="b-diag" class="largo">Testar serviços de mapa</button>
       <p id="diag"></p>
-      <p>Versão 1.9 · Mapas © colaboradores do OpenStreetMap · Rotas BRouter, OSRM e Valhalla</p>
+      <p>Versão 2.0 · Mapas © colaboradores do OpenStreetMap · Rotas BRouter, OSRM e Valhalla</p>
     </div>
   </div>
+</div>
+
+<div id="celular">
+  <h2>SMART CAR: ligar o Spotify</h2>
+  <div id="c-entrar-area">
+    <p>Faça o login aqui no celular para passar a conexão ao iPad.</p>
+    <button type="button" id="c-entrar" class="largo ok">Entrar no Spotify</button>
+  </div>
+  <div id="c-enviar-area">
+    <p><b>Login feito.</b> Agora envie o link e abra no iPad.</p>
+    <a id="c-email" class="largo ok botao" href="#">Enviar por e-mail</a>
+    <button type="button" id="c-partilhar" class="largo">Compartilhar</button>
+    <button type="button" id="c-copiar" class="largo">Copiar link</button>
+    <textarea id="c-link" rows="5" readonly></textarea>
+    <p>O link dá acesso ao controle do seu Spotify: não envie a outras pessoas e apague o e-mail depois de usar.</p>
+    <button type="button" id="c-apagar" class="largo">Gerar outro link (entrar de novo)</button>
+  </div>
+  <p id="c-aviso" class="t-aviso"></p>
 </div>
 
 <script>/* Leaflet 1.7.1, BSD-2-Clause, (c) Vladimir Agafonkin */
@@ -898,7 +924,7 @@ body.escuro.mapa-escuro #map{background:#1a1f2b}
     for (var i = 0; i < nomes.length; i++) $("n-" + nomes[i]).className = nomes[i] === h ? "on" : "";
     classe("t-spotify", h === "spotify");
     window.scrollTo(0, 0);
-    if (h === "inicio") setTimeout(function () { iniciarMapa(); desenharEu(); }, 60);
+    if (h === "inicio") if (!/[?&]celular/.test(location.search) && Math.min(screen.width, screen.height) >= 600) setTimeout(function () { iniciarMapa(); desenharEu(); }, 60);
   }
   window.addEventListener("hashchange", aba, false);
   window.addEventListener("resize", function () { if (mapa) mapa.invalidateSize(); }, false);
@@ -1422,6 +1448,49 @@ body.escuro.mapa-escuro #map{background:#1a1f2b}
       spotify("PUT", j && j.is_playing ? "/pause" : "/play", depoisDoComando);
     });
   });
+  /* celular: tela propria, so para fazer o login e passar a conexao ao iPad */
+  var modoCelular = /[?&]celular/.test(location.search) || Math.min(screen.width, screen.height) < 600;
+  function mostrarCelular() {
+    var t = ler("sc_sp_renova", "");
+    $("celular").style.display = "block";
+    aviso("");
+    $("c-entrar-area").style.display = t ? "none" : "block";
+    $("c-enviar-area").style.display = t ? "block" : "none";
+    if (!t) return;
+    var link = RETORNO + "#ligar=" + encodeURIComponent(t);
+    $("c-link").value = link;
+    $("c-email").href = "mailto:?subject=" + encodeURIComponent("SMART CAR - ligar o Spotify") +
+      "&body=" + encodeURIComponent("Toque neste link no iPad:\n\n" + link);
+    $("c-partilhar").style.display = navigator.share ? "block" : "none";
+    $("c-partilhar").onclick = function () { navigator.share({ title: "SMART CAR", text: link }); };
+    $("c-copiar").onclick = function () {
+      $("c-link").focus(); $("c-link").setSelectionRange(0, link.length);
+      var ok = false;
+      try { ok = document.execCommand("copy"); } catch (e) {}
+      $("c-copiar").textContent = ok ? "Link copiado" : "Selecione o texto e copie";
+    };
+  }
+  /* iPad: recebe o link gerado no celular */
+  function receberLigacao(texto) {
+    var m = /#ligar=([^&\s]+)/.exec(texto);
+    if (!m || modoCelular) return false;
+    guardar("sc_sp_renova", decodeURIComponent(m[1]));
+    guardar("sc_sp_vence", 0);
+    if (!ler("sc_sp_id", "")) guardar("sc_sp_id", "d613a58845894c1da2f608546cb98559");
+    try { history.replaceState(null, "", location.pathname); } catch (e) {}
+    location.hash = "spotify";
+    conectado(); aba(); aviso("Conectando...");
+    atualizarMusica();
+    return true;
+  }
+  $("s-usar").onclick = function () {
+    var t = $("s-link").value.replace(/\s/g, "");
+    $("s-link").value = "";
+    if (!receberLigacao(t)) aviso("Cole o link completo gerado no celular.");
+  };
+  $("c-entrar").onclick = function () { $("s-entrar").onclick(); };
+  $("c-apagar").onclick = function () { $("s-sair").onclick(); mostrarCelular(); };
+
   $("s-retorno").textContent = RETORNO;
   $("s-id").value = ler("sc_sp_id", "") || "d613a58845894c1da2f608546cb98559";
   $("s-entrar").onclick = function () {
@@ -1431,7 +1500,7 @@ body.escuro.mapa-escuro #map{background:#1a1f2b}
     guardar("sc_sp_id", id);
     guardar("sc_sp_verificador", segredo);
     guardar("sc_sp_estado", estado);
-    if (ler("sc_sp_verificador", "") !== segredo) { aviso("Desligue a navegação privada do Safari."); return; }
+    if (ler("sc_sp_verificador", "") !== segredo) { aviso("Desligue a navegação privada do Safari."); $("c-aviso").textContent = "Desligue a navegação privada."; return; }
     location.href = "https://accounts.spotify.com/authorize?" + formulario({
       client_id: id, response_type: "code", redirect_uri: RETORNO, state: estado,
       scope: "user-read-playback-state user-modify-playback-state",
@@ -1455,16 +1524,21 @@ body.escuro.mapa-escuro #map{background:#1a1f2b}
     if (q.error || q.state !== ler("sc_sp_estado", "")) { aviso("Login não concluído. Tente de novo."); return; }
     aviso("Conectando...");
     pedirToken({ grant_type: "authorization_code", code: q.code, redirect_uri: RETORNO,
-      client_id: ler("sc_sp_id", ""), code_verifier: ler("sc_sp_verificador", "") }, atualizarMusica);
+      client_id: ler("sc_sp_id", ""), code_verifier: ler("sc_sp_verificador", "") }, modoCelular ? mostrarCelular : atualizarMusica);
   }
   conectado();
-  retornoDoLogin();
-  window.addEventListener("hashchange", function () { if (location.hash === "#spotify") atualizarMusica(); }, false);
+  if (modoCelular) mostrarCelular();
+  if (!receberLigacao(location.hash)) retornoDoLogin();
+  window.addEventListener("hashchange", function () {
+    if (receberLigacao(location.hash)) return;
+    if (location.hash === "#spotify") atualizarMusica();
+  }, false);
   /* atualiza o nome da musica no mapa e na tela de musica */
   setInterval(function () {
-    if (!document.hidden && (naTela() || location.hash === "#spotify")) atualizarMusica();
+    /* o celular nao renova o acesso, para nao invalidar o link enviado ao iPad */
+    if (!modoCelular && !document.hidden && (naTela() || location.hash === "#spotify")) atualizarMusica();
   }, 6000);
-  atualizarMusica();
+  if (!modoCelular) atualizarMusica();
 
   /* tema: automatico pelo horario ate o usuario escolher */
   var tema = ler("sc_tema", "auto"), mapaEscuro = ler("sc_mapa_escuro", true);
@@ -1512,7 +1586,7 @@ body.escuro.mapa-escuro #map{background:#1a1f2b}
 
   mostrarRecentes();
   aba();
-  setTimeout(function () { iniciarMapa(); ligarGPS(); }, 300);
+  if (!/[?&]celular/.test(location.search) && Math.min(screen.width, screen.height) >= 600) setTimeout(function () { iniciarMapa(); ligarGPS(); }, 300);
 })();
 </script>
 </body>
